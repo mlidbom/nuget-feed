@@ -4,7 +4,7 @@ Package releases from participating repositories are available here while nuget.
 Add this source beside nuget.org in the NuGet.Config used by both your developers and CI.
 
 ```xml
-<add key="lidbom-releases" value="https://nuget.lidbomsolutions.com/index.json" />
+<add key="lidbom-releases" value="https://nuget.lidbom.com/index.json" />
 ```
 
 With package source mapping, give both sources the same ID patterns for participating packages. If nuget.org has
@@ -25,6 +25,10 @@ only a wildcard, an explicit prefix on the shared feed takes precedence and brea
 ```
 
 Use the actual source keys and package IDs in your configuration. Keep any existing mappings.
+
+For an immediate upgrade, run `dotnet restore --no-http-cache`. NuGet may reuse an earlier HTTP version index
+for about 30 minutes. Pages also caches responses at its edge. The publishing job checks the public index and
+restores from the shared feed with an empty packages folder before reporting that consumers can upgrade.
 
 ## Publishing from a repository
 
