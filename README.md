@@ -4,7 +4,7 @@ Package releases from participating repositories are available here while nuget.
 Add this source beside nuget.org in the NuGet.Config used by both your developers and CI.
 
 ```xml
-<add key="lidbom-releases" value="https://nuget.lidbom.com/index.json" />
+<add key="lidbom-releases" value="https://nuget.deskmancer.com/index.json" />
 ```
 
 With package source mapping, give both sources the same ID patterns for participating packages. If nuget.org has
