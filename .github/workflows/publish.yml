@@ -1,0 +1,36 @@
+name: Publish packages to the shared feed
+on:
+  workflow_call:
+    inputs:
+      artifact:
+        description: Artifact from this run with the release's nupkgs at its root
+        required: true
+        type: string
+    secrets:
+      deploy-key:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.artifact }}
+          path: packages
+      - uses: ./.github/actions/update-pages
+        with:
+          operation: publish
+          repository: ${{ job.workflow_repository }}
+          deploy-key: ${{ secrets.deploy-key }}
+      - name: Wait until consumers can restore all versions from Pages
+        run: python3 scripts/wait_for_listing.py https://nuget.lidbomsolutions.com/index.json packages
