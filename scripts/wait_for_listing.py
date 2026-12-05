@@ -1,4 +1,4 @@
-"""Wait for every version to become restorable. On nuget.org also require a listed registration."""
+"""Wait for every version to become restorable from a feed."""
 import argparse
 from datetime import datetime, timezone
 import gzip
@@ -23,27 +23,22 @@ def resource(index, kind):
     return next(item["@id"].rstrip("/") for item in index["resources"] if item["@type"] == kind)
 
 
-def all_listed(index_url, packages, require_registration):
-    index = get_json(index_url)
-    content = resource(index, "PackageBaseAddress/3.0.0")
+def all_listed(index_url, packages):
+    content = resource(get_json(index_url), "PackageBaseAddress/3.0.0")
     for package in packages:
         versions = get_json(f"{content}/{package.id}/index.json")["versions"]
         if package.version not in [version.lower() for version in versions]:
             return False
         with urlopen(Request(f"{content}/{package.content_path}", method="HEAD"), timeout=15):
             pass
-        if require_registration:
-            registrations = resource(index, "RegistrationsBaseUrl/3.6.0")
-            if not get_json(f"{registrations}/{package.id}/{package.version}.json")["listed"]:
-                return False
     return True
 
 
-def wait_for_listing(index_url, packages, require_registration):
+def wait_for_listing(index_url, packages):
     deadline = time.monotonic() + 3600
     while time.monotonic() < deadline:
         try:
-            if all_listed(index_url, packages, require_registration):
+            if all_listed(index_url, packages):
                 observed = datetime.now(timezone.utc).isoformat(timespec="seconds")
                 message = f"All {len(packages)} package version(s) available from {index_url} at {observed}"
                 print(message)
@@ -65,6 +60,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("index")
     parser.add_argument("packages")
-    parser.add_argument("--require-registration", action="store_true")
     args = parser.parse_args()
-    wait_for_listing(args.index, read_packages(args.packages), args.require_registration)
+    wait_for_listing(args.index, read_packages(args.packages))

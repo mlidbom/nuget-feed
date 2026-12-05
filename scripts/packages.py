@@ -9,7 +9,7 @@ from zipfile import ZipFile
 class Package:
     id: str
     version: str
-    archive: Path
+    archive: Path | None = None
 
     @property
     def content_path(self):

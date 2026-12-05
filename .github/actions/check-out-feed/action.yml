@@ -1,15 +1,13 @@
-name: Update the shared NuGet feed
-description: Apply the release to the current Pages snapshot
+name: Check out the shared NuGet feed
+description: Check out the current Pages snapshot at published-feed, with Sleet on the path and a committer set
 inputs:
-  operation:
-    required: true
-    description: publish or delete
   repository:
     required: true
     description: Repository hosting the Pages branch
   deploy-key:
-    required: true
-    description: The publishing repository's write-enabled deploy key
+    required: false
+    default: ''
+    description: A publishing repository's write-enabled deploy key. Without one, the workflow's own token
 runs:
   using: composite
   steps:
@@ -23,11 +21,8 @@ runs:
       with:
         dotnet-version: '10.0.x'
     - shell: bash
-      env:
-        OPERATION: ${{ inputs.operation }}
       run: |
         dotnet tool install sleet --version 7.2.0 --tool-path "$RUNNER_TEMP/feed-tools"
-        export PATH="$RUNNER_TEMP/feed-tools:$PATH"
+        echo "$RUNNER_TEMP/feed-tools" >> "$GITHUB_PATH"
         git -C published-feed config user.name 'github-actions[bot]'
         git -C published-feed config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-        python3 scripts/update_pages.py "$OPERATION" published-feed packages

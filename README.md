@@ -34,7 +34,7 @@ restores from the shared feed with an empty packages folder before reporting tha
 
 Give the publishing repository its own write-enabled deploy key on this repository. Store its private half as that
 publisher's Actions secret `NUGET_FEED_DEPLOY_KEY`. Upload the release's nupkgs at the root of an Actions artifact.
-The publisher's nuget.org job downloads that same artifact. Each of these jobs calls a reusable workflow:
+The publisher's nuget.org job downloads that same artifact. The shared feed job calls a reusable workflow:
 
 ```yaml
   shared-feed:
@@ -44,22 +44,24 @@ The publisher's nuget.org job downloads that same artifact. Each of these jobs c
       artifact: release-packages
     secrets:
       deploy-key: ${{ secrets.NUGET_FEED_DEPLOY_KEY }}
-
-  prune:
-    needs: [shared-feed, nuget-org]
-    uses: mlidbom/nuget-feed/.github/workflows/prune.yml@main
-    with:
-      artifact: release-packages
-    secrets:
-      deploy-key: ${{ secrets.NUGET_FEED_DEPLOY_KEY }}
 ```
 
-Pin both calls to the same feed commit when adopting a particular workflow revision. The publish job succeeds
-when every version appears in the live feed's NuGet version index and its nupkg is downloadable. At that point
-consumers can restore. Pruning waits for nuget.org to serve and list every version in the artifact. A timeout
-leaves the packages available on the feed. Retry the failed job with the original artifact.
+Pin the call to a feed commit when adopting a particular workflow revision. The publish job succeeds when every
+version appears in the live feed's NuGet version index and its nupkg is downloadable. At that point consumers can
+restore. Its summary records the UTC time it observed that. A publisher does nothing to remove its versions later.
+
+## Pruning
+
+The scheduled workflow `prune.yml` runs daily here and covers every package in the feed, whoever published it. It
+deletes each version that nuget.org has listed for a week, by nuget.org's publish time, and whose nupkg nuget.org
+serves. The week gives every nuget.org CDN edge time to serve the new version list, so no consumer finds a version
+on neither feed. A version nuget.org doesn't list and serve a day after it entered this feed fails the run, which
+names it: publish it to nuget.org, or delete it from this feed. Started by hand, the workflow defaults to a dry run
+that reports what it would delete.
+
+GitHub disables the scheduled workflows of a public repository after 60 days without activity. Enable it again in
+the Actions tab if that happens.
 
 Sleet generates the NuGet v3 files. Pages serves the root of `gh-pages`, which always has one parentless snapshot.
 A compare-and-swap push retries changes made concurrently by other publishers against the latest snapshot.
-The normal Git history on `main` holds the workflow code. Each release job's summary records the UTC time it
-observed all its versions available on the corresponding service.
+The normal Git history on `main` holds the workflow code.

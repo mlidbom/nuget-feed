@@ -27,11 +27,12 @@ jobs:
         with:
           name: ${{ inputs.artifact }}
           path: packages
-      - uses: ./.github/actions/update-pages
+      - uses: ./.github/actions/check-out-feed
         with:
-          operation: publish
           repository: ${{ job.workflow_repository }}
           deploy-key: ${{ secrets.deploy-key }}
+      - name: Add the release's packages to the feed
+        run: python3 scripts/update_pages.py published-feed packages
       - name: Wait until consumers can restore all versions from Pages
         run: python3 scripts/wait_for_listing.py "https://$(cat CNAME)/index.json" packages
       - name: Restore and verify every package from the shared feed alone

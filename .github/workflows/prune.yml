@@ -1,36 +1,31 @@
-name: Prune packages listed on nuget.org
+name: Prune versions nuget.org has listed for a week
 on:
-  workflow_call:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
     inputs:
-      artifact:
-        description: Artifact from this run with the release's nupkgs at its root
-        required: true
-        type: string
-    secrets:
-      deploy-key:
-        required: true
+      dry-run:
+        description: Report what it would delete, without deleting
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency: prune
 
 jobs:
   prune:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: ${{ job.workflow_repository }}
-          ref: ${{ job.workflow_sha }}
           persist-credentials: false
-      - uses: actions/download-artifact@v8
+      - uses: ./.github/actions/check-out-feed
         with:
-          name: ${{ inputs.artifact }}
-          path: packages
-      - name: Wait for nuget.org to list every version and serve its nupkg
-        run: python3 scripts/wait_for_listing.py https://api.nuget.org/v3/index.json packages --require-registration
-      - uses: ./.github/actions/update-pages
-        with:
-          operation: delete
-          repository: ${{ job.workflow_repository }}
-          deploy-key: ${{ secrets.deploy-key }}
+          repository: ${{ github.repository }}
+      - name: Delete versions nuget.org has listed for a week, and name those it lacks a day on
+        env:
+          DRY_RUN: ${{ inputs.dry-run && '--dry-run' || '' }}
+        run: python3 scripts/prune.py published-feed $DRY_RUN
