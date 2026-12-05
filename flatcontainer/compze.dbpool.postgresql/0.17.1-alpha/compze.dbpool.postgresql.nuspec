@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.DbPool.PostgreSql</id>
+    <version>0.17.1-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze.DbPool</projectUrl>
+    <description>PostgreSQL database pool support for Compze integration testing.</description>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze dbpool testing integration-testing database sql-server postgresql mysql sqlite</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.DbPool.git" commit="003e37d92e7d0bf350fd1fb5b349c34299867b3b" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DbPool.ServiceClient" version="[0.17.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DbPool" version="[0.17.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Npgsql" version="9.0.4" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>
