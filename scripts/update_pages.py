@@ -19,13 +19,18 @@ def revision(repo, ref):
     return git(repo, "rev-parse", ref, capture_output=True, text=True).stdout.strip()
 
 
-def sleet(pages, command, *args):
+def sleet_config(pages):
+    """A Sleet config, beside the checkout, whose source "pages" is the feed in it."""
     host = (pages / "CNAME").read_text().strip()
     config = pages.parent / "sleet.json"
     config.write_text(json.dumps({"sources": [
         {"name": "pages", "type": "local", "path": str(pages), "baseURI": f"https://{host}/"}
     ]}))
-    subprocess.run(["sleet", command, "--config", str(config), "--source", "pages", *args], check=True)
+    return config
+
+
+def sleet(pages, command, *args):
+    subprocess.run(["sleet", command, "--config", str(sleet_config(pages)), "--source", "pages", *args], check=True)
 
 
 def add_packages(pages, packages):
@@ -41,9 +46,12 @@ def add_packages(pages, packages):
 
 
 def delete_versions(pages, packages):
-    for package in packages:
-        if (pages / "flatcontainer" / package.content_path).is_file():
-            sleet(pages, "delete", "--id", package.id, "--version", package.version)
+    """Delete the versions the feed has of these, in one Sleet commit (DeleteVersions.cs)."""
+    present = [package for package in packages if (pages / "flatcontainer" / package.content_path).is_file()]
+    if present:
+        subprocess.run(["dotnet", "run", str(Path(__file__).with_name("DeleteVersions.cs")), "--",
+                        str(sleet_config(pages)), "pages"],
+                       input="".join(f"{package.id} {package.version}\n" for package in present), text=True, check=True)
 
 
 @contextmanager
