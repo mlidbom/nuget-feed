@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging</id>
+    <version>0.36.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Messaging infrastructure for the Compze framework including command, query, and event handling.</description>
+    <releaseNotes>- **A plain container disposed without `ILocalTessagingEngine.StopAsync` has every tevent committed before its disposal observed, as `ILocalTessagingEngine`'s documentation says:** the container stops the engine as the first step of its disposal, while it still begins the scopes the observers run in. Before, the container began refusing those scopes first, so every observation still queued was lost, with an `ObjectDisposedException` that only the log saw. Like `StopAsync`, the disposal so waits for a unit of work that has begun publishing to commit or roll back, unless the disposal runs in it: a unit of work that disposes its own container and then commits fails, after its commit, saying that no observer will observe its tevents.
+- **A generic host given the container through `MicrosoftServiceProviderFactory` or `CompzeAutofacServiceProviderFactory` stops the engine as its disposal begins too,** since disposing the service provider those factories hand it now disposes the container: it keeps the observations a plain container does.
+- **Breaking: the service provider of the container that underlies Compze's, disposed directly, bypasses Compze's container and so the engine's stop. If the observers had observations left to make, that disposal now throws an `InvalidOperationException` that says how many it dropped,** and a unit of work that commits afterwards fails after its commit. Before, they were lost silently.
+- **Breaking: `ILocalTessagingEngine.StopAsync`, called in a unit of work that has published through the engine, throws an `InvalidOperationException` at once,** and the engine goes on running: the stop waits for every such unit of work, and this one can't end before the stop does. Before, the stop hung until the unit of work's transaction timed out.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.DependencyInjection 0.18.0-alpha (was 0.17.1-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="d63bbb0ece5bd3f35863e82319eabfcdb48b6685" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.12.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.18.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="0.11.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.21.1-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.16.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="0.2.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.7.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Caching.Memory" version="9.0.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

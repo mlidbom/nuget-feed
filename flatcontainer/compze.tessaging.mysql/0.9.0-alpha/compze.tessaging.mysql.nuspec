@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging.MySql</id>
+    <version>0.9.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>For Compze internal use only. Do not take a direct dependency on this package. MySQL inbox/outbox backend for Compze messaging.</description>
+    <releaseNotes>- **An assertion that passes no longer builds anything of its failure message.** Those whose messages hold values built the
+  message's closure on every call, also when the assertion passed; they now take Compze.Contracts 0.8.0's interpolated message,
+  which is formatted only when the assertion fails. The exceptions and their messages are as before.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Sql.Common 0.20.0-alpha (was 0.19.1-alpha), Compze.Sql.MySql 0.13.12-alpha (was 0.13.11-alpha), Compze.Tessaging 0.51.0-alpha (was 0.50.0-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging inbox outbox mysql</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="c3583660a4f0f08e1ab24a6a6bcb857419455ca6" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Sql.Common" version="[0.20.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.MySql" version="[0.13.12-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging" version="[0.51.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.Interning.MySql" version="0.6.17-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.Interning" version="0.5.10-alpha" exclude="Build,Analyzers" />
+        <dependency id="MySqlConnector" version="2.6.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

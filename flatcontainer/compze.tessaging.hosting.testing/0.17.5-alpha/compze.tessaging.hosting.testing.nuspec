@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging.Hosting.Testing</id>
+    <version>0.17.5-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Hosts test endpoints on a shared root with explicit transport and persistence, private discovery and tracking of tessages in flight.</description>
+    <releaseNotes>- **A test process leaves no files of its testing hosts in the temp folder once it exits: each `TestingEndpointHost`'s endpoint registry is kept in a directory of the test process's own, `Compze/Tests/&lt;process id&gt;` under the temp folder, which the process deletes as it exits.** Before, a host whose disposal never ran, as when its test failed first, left its registry in `Compze/Tests/TestingHostEndpointRegistries` for good. The tommand runner locks stay in `Compze/Tests/TommandRunners`, shared by every test process, so that the next test process takes over an endpoint whose test process was killed while it ran. A file still open as the process exits, such as one of a host that was never disposed, can't be deleted on Windows: the process deletes the rest, and names what it left on standard error, which VSTest keeps in the run's TRX file. A process that is killed, or crashes, leaves its directory behind. A process the test process starts inherits the directory through the environment variable `COMPZE_TEST_PROCESS_DIRECTORY`, keeps its testing hosts' files there, and leaves deleting it to the test process. Once no test process of an earlier version runs on the machine, delete `Compze/Tests/TestingHostEndpointRegistries` under the temp folder: nothing uses it any more.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="d3dae0e59020367831cc6ce1dfaad91e6cd44a55" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DependencyInjection" version="0.16.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Hosting" version="[0.15.4-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.21.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging" version="[0.33.3-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

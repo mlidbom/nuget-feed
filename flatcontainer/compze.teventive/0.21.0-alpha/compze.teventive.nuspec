@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive</id>
+    <version>0.21.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>The Teventive programming model for the Compze framework: taggregates, tevents and tevent dispatching.</description>
+    <releaseNotes>- **New warnings: the package gives your compiler analyzers that warn of each deviation from the structure of a taggregate's tevents,** with no setup: CompzeTeventive0001 to CompzeTeventive0008. A tevent of a taggregate's declared outside its tevent hierarchy, or not nested in a level it is; one that extends another taggregate's hierarchy; a class implementing a taggregate's tevent that is none of its tevent classes, or is in another assembly than its hierarchy; and a taggregate's tevent published through `IUnitOfWorkTeventPublisher` or `IIndependentTeventPublisher`. Each warning says why the code is wrong and what to do instead, and links to its section of [the structure of a taggregate's tevents](https://compze.net/Compze/Teventive/Taggregates/_docs/tevent-structure.html). They are warnings, not errors.
+- **The .NET SDK's warnings that the structure of tevents breaks on purpose are suppressed where it does, and nowhere else:** CA1715, that an interface's name starts with `I`, and CA1034, that a nested type isn't visible, on the levels of every tevent hierarchy and on the tevent classes nested in the tevent classes they derive from; CA1812, that an internal class is never instantiated, on a taggregate's wrapper tevent classes, whose instances Compze makes. A tevent file needs no `#pragma` or `.editorconfig` section for them.
+- **Requires newer minor versions of other Compze packages:** Compze.Internals.SystemCE 0.25.0-internal (was 0.24.0-internal), Compze.TypeIdentifiers 0.9.0-alpha (was 0.8.1-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="e99eaf5662418c15ad0d5e6fd0e751d54c97725d" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.13.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.19.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.25.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.17.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.9.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.24.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

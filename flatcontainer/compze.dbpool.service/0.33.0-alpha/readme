@@ -1,0 +1,241 @@
+# Compze.DbPool.Service
+
+The DbPool service: one process on a trusted network that owns a PostgreSQL, a MySQL and a SQL Server instance, and lends
+their empty databases to the tests of every machine there, through [Compze.DbPool](https://www.nuget.org/packages/Compze.DbPool)'s
+providers.
+
+- **One service per instance:** the service holds a lock on each instance, on a connection of its own, so a second service
+  refuses to start, on whatever address it reaches the instance, and names the machine and process of the one that owns it.
+  A service killed a moment ago holds its lock until its server notices, so a service that starts waits up to 10 seconds
+  for the lock before it refuses.
+- **Reservations in memory:** a restarted service knows nothing of the reservations made before. It empties each database
+  of its pool that it finds and lends it again, even one a test still holds: restart it when no tests run.
+- **Ready databases:** a returned database is emptied in the background, so the next test is lent one already empty.
+- **A process's own databases first:** a reservation names the databases whose idle connections its process keeps, and
+  the service lends a ready one of those first, waiting up to a second for one being emptied, so that the process
+  reuses its connections rather than starting new sessions.
+- **Reservations end:** a database whose reservation ends before its pool returns it is never lent again, and is dropped
+  once nothing is connected to it.
+
+## Running it
+
+```powershell
+dotnet tool install --global Compze.DbPool.Service --prerelease
+compze-dbpool-service run
+```
+
+The service runs on the ASP.NET Core runtime, which serves its web pages. The .NET SDK includes it; a machine with only the
+.NET runtime needs the ASP.NET Core runtime of the same version too.
+
+The first run writes a configuration file to fill in, `%ProgramData%\Compze.DbPool.Service\configuration.json`: the address
+of the machine the tests connect to, the port the service listens at, and the master connection string of each SQL instance.
+A change takes a restart. `run --configuration <file>` reads another file. A property the file doesn't know is refused,
+rather than ignored: `PoolName`, which version 0.1.0 read, and `RegistryServerPort`, which versions before 0.5.0 read for
+the port, too. Unless `ListenOn` is a loopback address, the service listens on every address of the machine, IPv6 and IPv4.
+
+Two more properties are optional. `MaximumNumberOfDatabases` is how many databases of its pool the service may have on each
+instance: 100 unless set. Each database the service creates stays, to be lent again, so a higher limit takes more of the
+servers' disk for good. `HowLongAPoolWaits` is how long a reservation waits for a ready database before the service
+refuses it: `"00:00:30"` unless set, and at most 35 seconds.
+
+`WebPagePort` is the port of the service's web pages (below). The service serves none unless it is set; the file the
+first run writes sets 7532. Like the port the service lends at, it listens on `ListenOn` alone when that is a loopback
+address, and on every address of the machine otherwise.
+
+**As a Windows service that starts with Windows:** `compze-dbpool-service install-windows-service [--configuration <file>]`,
+in an elevated prompt, with the configuration filled in. It registers the service, which reads that file each time it
+starts, and starts it; its log goes to `service.log` beside the configuration file. `uninstall-windows-service` stops it and
+removes the registration.
+
+**As a scheduled task that starts when you log on:** `compze-dbpool-service install-logon-task [--configuration <file>]`,
+in a prompt that needn't be elevated, with the configuration filled in. It registers a scheduled task named
+`Compze.DbPool.Service` that starts the service when you log on, as you, so a master connection string may use your Windows
+login (`Integrated Security=True`), and starts it. The service runs with no window, reading that file each time it starts,
+and its log goes to `service.log` beside the configuration file. Ending the task stops the service:
+`Stop-ScheduledTask Compze.DbPool.Service`, and `Start-ScheduledTask Compze.DbPool.Service` starts it again.
+`uninstall-logon-task` ends the task and removes it.
+
+The task runs the service in a console host with no window of its own, `conhost.exe --headless`: a console program that a
+scheduled task runs directly gets a window, which a hidden window style only minimizes where Windows Terminal is the default
+terminal. Ending the task ends that console host, and the service, finding its console gone, stops.
+
+The task runs the service at normal priority for the processor, memory and the disk, as a process started from a console:
+Task Scheduler's default runs a task's process lower for each, which starves the service on a busy machine until it answers
+nothing for minutes. A task registered by a version before 0.32.0-alpha has that default: raise it, as
+`$task = Get-ScheduledTask Compze.DbPool.Service; $task.Settings.Priority = 4; Set-ScheduledTask -InputObject $task` does,
+and restart the task.
+
+Each master connection string's login must be allowed to create and drop databases. The tests connect with it too, so its
+host must be a name they can reach.
+
+**On SQL Server, the tests on the service's own machine can log in as themselves:** with
+`"MicrosoftSqlWindowsAuthenticationOnThisMachine": true`, a pool whose process runs on Windows on the service's machine
+connects with Windows authentication, as the process's Windows account, and a pool on another machine with the master
+connection string's login, as before. It is off unless set. SQL Server 2025 checks a password with PBKDF2 at each login: on
+one machine a password login cost the server 144 ms of processor time, a Windows login 2.4 ms, and logins were two-thirds
+of its processor time in a run of Compze's suite.
+
+- **For a SQL Server on the service's machine,** where each account the tests there run as has a login with rights in the
+  pool's databases, such as a sysadmin's. A login the server refuses fails the connection, naming the account, the server
+  and the setting: it never falls back to the password.
+- **How the service knows a pool's process runs there:** the connection that opened the pool came from the machine, and
+  the pool's client, of 0.28.0-alpha or later, says its process runs on Windows on a machine of the service's name. Other
+  machines keep the password login: Windows authentication between two machines with no domain fails.
+- **The service's own connections** keep the master connection string's login: they are few, and their driver keeps them.
+
+**On SQL Server, the service can create its databases' files in a folder of your choosing:** with
+`"MicrosoftSqlDatabaseFolder": "D:\\SqlData"`, a folder on the SQL Server's machine, which must exist and which the server
+may write in, each database the service creates has its data file and its log there. Unless set, they go to the instance's
+default folder. SQL Server LocalDB's default is the profile folder of the Windows account that runs it, on the system drive,
+whatever its default folder is set to: on a GitHub Windows runner, that is C:, the operating-system disk, whose writes took 4
+to 23 ms on average in Compze's CI against under 1 ms on its D:, and eight databases created at once there took up to 21
+seconds as the tests started. A database the service created before keeps its files where they are.
+
+**On SQL Server, the service creates one database at a time:** CREATE DATABASE copies the model database under a lock on it,
+and one that can't take that lock in time fails, with error 1807. On a GitHub Windows runner's LocalDB, whose model is on the
+slow system drive, one creation took 38 seconds, and one begun beside it failed so after 27 (2026-12-10). A creation waits in
+the service for the one before it instead.
+
+**A PostgreSQL server on Windows wants `lc_messages = 'C'`:** otherwise each new connection's backend walks every Windows
+locale to resolve the locale's name, which took about a third of PostgreSQL's processor time in Compze's specifications. It
+changes only the language of the server's messages, and needs no restart:
+
+```sql
+ALTER SYSTEM SET lc_messages = 'C';
+SELECT pg_reload_conf();
+```
+
+**PostgreSQL and MySQL want their limit of connections raised:** each process of a test run keeps its idle connections to
+the 64 databases it returned last, which the defaults, 100 connections and 151, leave no room for. DbPool's and Compze's CI
+allow 2,000, which Compze's suite, eight test processes at once, keeps a sixth of. PostgreSQL takes it at its next restart,
+MySQL at once:
+
+```sql
+ALTER SYSTEM SET max_connections = 2000;   -- PostgreSQL, then restart it
+SET PERSIST max_connections = 2000;        -- MySQL
+```
+
+**A test server's commits needn't wait for the disk:** a commit then returns once it is in the server's memory, and reaches
+the disk within a second or so. Nothing else changes: isolation, locks, deadlocks, what other sessions see and in what
+order, and errors stay the same. A crash of the machine, and on PostgreSQL and SQL Server of the server, loses the last
+commits, of databases the service empties anyway. On a machine whose one drive also held the checkouts, MySQL's took
+Compze's suite from 236 s to 147 s, and cut the drive's transfer times to a third. Keep CI's servers as production's are,
+so that a difference would show there. None takes a restart:
+
+```sql
+ALTER SYSTEM SET synchronous_commit = off;                          -- PostgreSQL,
+SELECT pg_reload_conf();                                            --   then reload its configuration
+SET PERSIST innodb_flush_log_at_trx_commit = 2;                     -- MySQL
+SET PERSIST sync_binlog = 0;
+ALTER DATABASE model SET DELAYED_DURABILITY = FORCED WITH NO_WAIT;  -- SQL Server: each new database takes it from model,
+                                                                    --   and each database already there needs it too
+```
+
+A test project names the service's machine and port, such as `192.168.0.11:7531`, in its build property
+`CompzeDbPoolService`: see Compze.DbPool.ServiceClient's README. A test on the service's own machine finds it at port 7531
+without it. The pools talk to the service over a TCP protocol of their own. Each request carries its protocol version.
+The service accepts clients using the same protocol version across package releases. For example, 0.25.0-alpha and
+0.26.0-alpha both use protocol version 2 and can be upgraded in either order.
+
+When a reservation times out, the service reports how many databases are reserved and which processes hold the most.
+It gives each process's id, machine, database count and pool count. Pools opened by clients through 0.25.0-alpha have
+a separate total because those clients omit the process from the request.
+
+**The service authenticates nobody and encrypts nothing,** and its answers carry the SQL connection strings, credentials
+included. It also runs the statements that create a pool's tables, which each client sends, with the master connection
+string's login. So whoever reaches its port has that login on every instance it owns, and can run any SQL there. Run it
+only on a network where that is acceptable.
+
+## Seeing what it does
+
+`compze-dbpool-service status` asks the service on this machine what it is doing, and prints it: its configuration; for
+each SQL instance, the databases there, those lent, those free and those on their way to ready; each database lent, its
+reservation, the process holding it, with its id and machine, and since when; the pools open; and how the service lent
+its databases in the last whole minute. `--service <host:port>` asks the one on another machine, such as
+`--service threadripper:7531`. It reaches the service as the pools do, at the port the service lends at. A service of
+0.26.1-alpha or earlier can't answer it.
+
+`--json`, alone or with `--service`, prints the same as JSON, for a program to read: the service's snapshot, each property
+under the name it has in the service's code. Times are in UTC, in ISO 8601; durations are `[d.]hh:mm:ss[.fffffff]`;
+engines and states are by name. It holds no credentials: an instance is named by its server and port alone.
+
+- **The service:** `TakenAt`, `Version`, `MachineName`, `RunningSince`, `Address`, where the pools reach it, `WebPage`,
+  null without one, `Configuration` and `Instances`.
+- **`Configuration`:** `PoolName`, `MaximumNumberOfDatabases`, `HowLongAPoolWaits`,
+  `HowLongAReservationWaitsForADatabaseItsProcessKeeps`, `HowLongTheServiceKeepsAnIdleSessionInADatabase` and
+  `MicrosoftSqlWindowsAuthenticationOnThisMachine`.
+- **Each of `Instances`:** `Engine`, `PostgreSql`, `MySql` or `MicrosoftSql`; `Server`, as the text names it, such as
+  `PostgreSQL at localhost:5432`; `Address`, where the service reaches it, `host:port` for PostgreSQL and MySQL and SQL
+  Server's data source, null from a service of 0.28.1-alpha or earlier; `WhyNotOwned`, null when the service owns it;
+  `Databases`; `Pools`; `RequestsWaiting`; and `LastMinute`, null before a whole minute has passed.
+- **Each of `Databases`:** `Name`; `State`, `Ready`, `Reserved` while lent, `Retired`, or one of those on the way to
+  ready, `Preparing`, `BeingChecked`, `NeedsEmptying`, `BeingEmptied`, `NeedsReset` or `BeingReset`; `Schema`, the start
+  of the hash of the tables it is set up with, null for none; and `Reservation`, null unless it is lent: `Name`, `PoolId`,
+  `Holder`, `Since` and `Until`.
+- **A process,** a reservation's `Holder` and a pool's `OpenedBy`: `Id`, `Name`, `MachineName` and `RunsOnWindows`. Null
+  for a pool whose client, of 0.25.0-alpha or earlier, didn't say.
+- **Each of `Pools`:** `Id`, `OpenedBy`, `OpenedAt`, `ReservationLength` and `DatabasesHeld`.
+- **`LastMinute`:** `From` and `To`, and a count of each thing the service did with the instance's databases between
+  them, such as `Lent`, `Created`, `EmptiedKeepingTheirTables` and `MostPoolsOpen`.
+
+```powershell
+(compze-dbpool-service status --service threadripper:7531 --json | ConvertFrom-Json).Instances |
+   Select-Object Engine, Address, @{ Name = 'Lent'; Expression = { @($_.Databases | Where-Object State -eq Reserved).Count } }
+```
+
+The web pages show the same, from `http://<ListenOn>:<WebPagePort>/`, such as `http://192.168.0.11:7532/`: an overview
+of the configuration, each SQL instance's counts and the lending of the last minute, a page of the databases lent, and a
+page of the pools open, joined by a link bar on top of each. The overview's counts of the databases lent and the pools
+open link to their pages. Each page loads itself again every two seconds. The service renders them as plain HTML, with no
+script. The command and the pages are read-only, and show no credentials, but they name the machines and processes that
+use the service and the reservations they make: the network must be trusted with those too. Another machine reaches the
+pages only through a firewall that lets it in, as it does the port the service lends at.
+
+## Running it as a child process of your own
+
+A test run that starts its own SQL server can start its own DbPool service over it the same way, with nothing installed on
+the machine and no fixed port:
+
+1. **Get the tool without installing it for the machine:** a local tool manifest in your repository
+   (`dotnet new tool-manifest`, then `dotnet tool install Compze.DbPool.Service --prerelease`, and `dotnet tool restore`
+   where it runs), or `dotnet tool install Compze.DbPool.Service --prerelease --tool-path <folder>`.
+2. **Write its configuration to a file of your own:**
+
+   ```json
+   {
+     "ListenOn": "127.0.0.1",
+     "Port": 0,
+     "PostgreSql": "Host=localhost;Port=5433;Database=postgres;Username=postgres;Password=...;"
+   }
+   ```
+
+   Port 0 has the operating system pick a free port, so two runs side by side don't collide. A loopback `ListenOn` keeps the
+   service to this machine: it then listens on that address alone. Name only the engines you have, and only
+   servers no other DbPool service owns: a second service on a server refuses to start.
+3. **Start it with its standard input redirected,** and keep that open for as long as the service should run:
+
+   ```text
+   dotnet tool run compze-dbpool-service run --configuration <file> --address-file <file> --stop-when-stdin-closes
+   ```
+
+   (`<folder>/compze-dbpool-service run …` for a tool path install.) Name an address file that doesn't exist yet.
+
+   Start it with the runtime's default socket completions. A parent that sets `DOTNET_SYSTEM_NET_SOCKETS_INLINE_COMPLETIONS`
+   removes it from the child's environment, as `startInfo.Environment.Remove("DOTNET_SYSTEM_NET_SOCKETS_INLINE_COMPLETIONS")`
+   does: with it, MySqlConnector deadlocks the service as it stops while a MySQL statement is under way.
+4. **Wait for the address file.** Once the service runs, it writes the address there whole, such as `127.0.0.1:52817`, and
+   deletes the file as it stops. If the process exits first, what it wrote to its standard output and error tells why.
+5. **Build the test projects with that address as their `CompzeDbPoolService`,** as `dotnet test -p:CompzeDbPoolService=127.0.0.1:52817`
+   does: the build puts it in each test project's runtimeconfig.json. A run with `--no-build` keeps the address of the build
+   before it. Nothing else on the client side changes.
+6. **Close its standard input to stop it.** It stops and exits with 0. Your process ending closes the input too, so a
+   service never outlives the run that started it. Killing it, its process tree under `dotnet tool run`, loses nothing
+   either: the reservations were in its memory alone, the SQL server ends its lock with its connection, and the next service
+   resets the databases it finds. It leaves its address file then.
+
+Read its standard output and error as it runs, or send them to a file: it logs there, and a pipe nobody reads stalls it once
+full.
+
+## License
+
+Apache-2.0

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive.MemoryImageStateStore.Sqlite</id>
+    <version>0.4.20-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Discontinued: this is its last version. Compze no longer supports SQLite: it runs one writer at a time, so it could never be a fully supported persistence layer. Use Compze.Teventive.MemoryImageStateStore.MicrosoftSql for SQL Server, Compze.Teventive.MemoryImageStateStore.PostgreSql for PostgreSQL or Compze.Teventive.MemoryImageStateStore.MySql for MySQL. The SQLite tables of Compze's memory image state store: SqliteMemoryImageStateStoreSqlLayer(), for a memory image state store kept in the tables of a SQLite domain database, which one memory image at a time uses.</description>
+    <releaseNotes>- **Discontinued: this is the last version of Compze.Teventive.MemoryImageStateStore.Sqlite.** Compze no longer supports SQLite: it runs one writer at a time, so it could never be a fully supported persistence layer. Use Compze.Teventive.MemoryImageStateStore.MicrosoftSql for SQL Server, Compze.Teventive.MemoryImageStateStore.PostgreSql for PostgreSQL or Compze.Teventive.MemoryImageStateStore.MySql for MySQL.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Sql.Sqlite 0.11.12-alpha (was 0.11.11-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze teventive taggregates memory-image sqlite</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="4f1dd57ff938df08d0e39dd86fd2cfa88dcb5723" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Sql.Common" version="[0.11.9-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.Sqlite" version="[0.11.12-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.MemoryImageStateStore" version="[0.9.8-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Data.Sqlite" version="9.0.23" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

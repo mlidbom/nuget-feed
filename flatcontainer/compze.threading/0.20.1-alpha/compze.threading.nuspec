@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Threading</id>
+    <version>0.20.1-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze.Utilities</projectUrl>
+    <description>Pit of success threading primitives. Impossible to forget to lock. Automatically resolves and diagnoses deadlocks, including both the involved stack traces in the exception.</description>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <repository type="git" url="https://github.com/mlidbom/Compze.Utilities.git" commit="f0890d5c3f3d5a0a55ebbadc1495c76b9fb828ed" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

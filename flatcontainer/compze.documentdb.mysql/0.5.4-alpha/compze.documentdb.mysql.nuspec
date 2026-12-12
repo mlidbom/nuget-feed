@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.DocumentDb.MySql</id>
+    <version>0.5.4-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>MySQL backend for the Compze document database: a MySQL IDocumentDbSqlLayer implementation for Compze.DocumentDb.</description>
+    <releaseNotes>- **Requires newer minor versions of other Compze packages:** Compze.TypeIdentifiers.Interning.MySql 0.5.0-alpha (was 0.4.20-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Sql.Common 0.16.0-alpha (was 0.15.0-alpha), Compze.Sql.MySql 0.12.0-alpha (was 0.11.0-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze document-database persistence mysql</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="adf676b81772605666d3ce5998288499ea793ea3" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DocumentDb" version="[0.8.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.Common" version="[0.16.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.MySql" version="[0.12.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.Interning.MySql" version="0.5.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.Interning" version="0.5.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="MySqlConnector" version="2.6.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

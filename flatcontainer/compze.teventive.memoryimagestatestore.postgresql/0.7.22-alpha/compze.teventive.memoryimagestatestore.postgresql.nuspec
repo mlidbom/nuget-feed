@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive.MemoryImageStateStore.PostgreSql</id>
+    <version>0.7.22-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>The PostgreSQL tables of Compze's memory image state store: PgSqlMemoryImageStateStoreSqlLayer(), for a memory image state store kept in the tables of a PostgreSQL domain database, which one memory image at a time uses.</description>
+    <releaseNotes>- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Sql.Common 0.18.3-alpha (was 0.18.2-alpha), Compze.Sql.PostgreSql 0.12.8-alpha (was 0.12.7-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze teventive taggregates memory-image postgresql</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="e7984e2aaa66f2ebbb6e27fff8d3b961223537e4" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Sql.Common" version="[0.18.3-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.PostgreSql" version="[0.12.8-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.MemoryImageStateStore" version="[0.23.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Npgsql" version="9.0.4" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

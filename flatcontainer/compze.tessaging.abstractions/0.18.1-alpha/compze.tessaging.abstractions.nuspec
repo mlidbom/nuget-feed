@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging.Abstractions</id>
+    <version>0.18.1-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>The tessage type system: the ITessage hierarchy Compze routes by type — tevents, tommands and tueries, the delivery-guarantee and transactional markers that classify them, the base types implementing them, and the validation holding tessage types to those rules. Depend on this to declare an application's tessages without depending on the Tessaging engine that delivers them.</description>
+    <releaseNotes>- **The compiler gets the package's suppressor once, not twice,** in a project that reaches the package through another package or project. NuGet gives such a project the suppressor itself, so the `buildTransitive` targets that 0.18.0-alpha added gave it a second time. The targets are gone; every project that reaches the package, itself or through another package or project, still gets the suppressor.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="e9a6e82d0950dcb3b2c5112bb6ed1e5444b0a074" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.13.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.26.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.9.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.24.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

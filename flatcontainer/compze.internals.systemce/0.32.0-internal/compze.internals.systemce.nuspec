@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Internals.SystemCE</id>
+    <version>0.32.0-internal</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>For Compze internal use only. Do not take a direct dependency on this package.</description>
+    <releaseNotes>- **`IFailuresReportedOncePerRun`, which reports the failures of work done over and over once for each run of them,** with `using Compze.Internals.SystemCE;`: the first failure after a round that succeeded, each later failure that differs from the one reported before it, and the round that succeeds after them, rather than the same failure at every round, as a polling loop's log otherwise gets it every second. `IFailuresReportedOncePerRun.New(reportAFailure, reportTheRecovery)` makes one, the recovery's callback being optional; tell it of each round with `Report(failure)` or `ARoundSucceeded()`. Two failures are the same when they are of the same type, with the same message, so a failure whose message holds a time, an id or a count is reported at each round. Rounds may be reported from any thread, and the callbacks run outside its lock, so a callback may itself report a round. `IFailuresReportedOncePerRunForEach.New&lt;TThing&gt;(reportAFailure, reportTheRecovery, comparer)` does the same for each of several things, such as each file a look reads, with `Report(thing, failure)`, `ARoundSucceeded(thing)`, and `Forget(thing)` for a thing that is gone; it keeps a thing's run only while the run is under way.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="7e54e54e2a390cb71950a28e21e07f9df80e5b5b" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.SystemCE" version="0.2.0-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.26.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

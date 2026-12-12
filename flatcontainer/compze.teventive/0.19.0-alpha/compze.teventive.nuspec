@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive</id>
+    <version>0.19.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>The Teventive programming model for the Compze framework: taggregates, tevents and tevent dispatching.</description>
+    <releaseNotes>- **A taggregate reads the time its tevents are stamped by, with its protected `UtcNow`:** the time by the clock of the container that built it, cut to whole microseconds as the stamps are, so a tevent published at that moment has that very time as its `UtcTimeStamp`. It is for a time of the taggregate's own that a tevent records, such as when a lease it grants expires. A test's `FakeTimeProvider`, registered in the container, moves it.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="056ca70503936fc3c6c103dff83dcad4e9ced18d" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.12.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.18.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.21.1-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.16.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.7.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.20.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive.MemoryImageStateStore</id>
+    <version>0.15.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>A memory image of taggregates: every taggregate held in memory for the container's life, rebuilt at its start from a snapshot of each, which JSON files, or a database's tables, keep. A taggregate store that keeps taggregates as their state, not their history.</description>
+    <releaseNotes>- **A store kept in tables can start from a load cache:** a package of its own plugs one in, such as Compze.Teventive.MemoryImageStateStore.MemoryPack's `rows.StartingFromAMemoryPackCache(folder)`. A start then reads each row's id and the hash of its snapshot, takes from the cache each snapshot it holds with that hash, and reads only the other rows. The database computes each row's hash whenever the row is written, whatever writes it, so a row restored from a backup or changed by hand is read, never taken from the cache as it was. In Compze's measurement of a store of 8,400 rows in PostgreSQL, about 42 M characters of JSON, loaded on 16 cores, a start from a cache holding every row took 0.20 s instead of 0.57 s over the network, and 0.31 s instead of 0.65 s from a database on the same machine, and one missing the 100 rows changed since it was written 0.24 s and 0.43 s. A start whose cache holds nothing reads every row and writes the cache: 0.63 s and 0.76 s.
+- **A store kept in tables deserializes and restores each row as it arrives,** on the loading threads, while the rest are still being read, rather than once the last row is read.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="bb534e4d61dbb1df19a828d88999f243a17f18d6" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.11.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.16.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.21.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="0.15.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive" version="[0.16.2-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.20.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

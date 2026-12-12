@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive.MemoryImageStateStore.MySql</id>
+    <version>0.6.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>The MySQL tables of Compze's memory image state store: MySqlMemoryImageStateStoreSqlLayer(), for a memory image state store kept in the tables of a MySQL domain database, which one memory image at a time uses.</description>
+    <releaseNotes>- **Each row holds the hash of its snapshot,** `SnapshotHash`, SHA-256 of the snapshot's text, which the database computes as it writes the row, whatever writes it. A table created by an earlier version gets the column at the first start of this version, which computes the hash of every row it holds: a one-time rewrite of the table.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Teventive.MemoryImageStateStore 0.15.0-alpha (was 0.14.0-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze teventive taggregates memory-image mysql</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="bb534e4d61dbb1df19a828d88999f243a17f18d6" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Sql.Common" version="[0.16.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.MySql" version="[0.12.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.MemoryImageStateStore" version="[0.15.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="MySqlConnector" version="2.6.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Internals.SystemCE</id>
+    <version>0.28.0-internal</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>For Compze internal use only. Do not take a direct dependency on this package.</description>
+    <releaseNotes>- **`FailureGatherer`, which runs steps one after another, each whatever the steps before it threw, and throws their failures once every step has run,** with `using Compze.Internals.SystemCE;`: nothing when none failed, a single failure as itself, with the stack trace of where it was thrown, and several as one `AggregateException` holding each, in the order they were thrown, whose message the caller gives, to say what was being done. Such as for a disposal that releases each of its resources even when releasing one of them fails. `FailureGatherer.RunEach(message, steps)` runs a list of `Action`s, and `RunEachAsync(message, steps)` a list of `Func&lt;Task&gt;`s, each step starting only once the one before it has ended. An instance serves steps that aren't one list known up front: `Run(step)` and `RunAsync(step)` run one, gather what it throws, and say whether it succeeded; `Add` gathers a failure no step threw, or several; `Count` says how many it has gathered; and `ThrowIfAny(message)` throws them. .NET's `Task.WhenAll` also keeps every failure, but runs its tasks at once, and an `await` of it throws only the first failure.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="c2663f797010edef0afe58b489dc16a21e76df9d" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.24.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive</id>
+    <version>0.25.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>The Teventive programming model for the Compze framework: taggregates, tevents and tevent dispatching.</description>
+    <releaseNotes>- **Breaking: a typed lookup of an id held as another class finds nothing, where it threw.** For `ITaggregateStoreReader.Get` and `TryGet`, `ITaggregateStoreUpdater.GetForUpdate`, `TryGetForUpdate` and their async forms, and `ITaggregateReference&lt;TTaggregate&gt;.Current`, the class asked for and the id together are the key: an id that a store holds as another class is answered as an id no store holds is. The `Try` forms give false or null, and the others throw the `ArgumentOutOfRangeException` of an absent taggregate, where they threw an `InvalidOperationException`. Its message names the class asked for, and the class the id is held as.
+- **Requires newer minor versions of other Compze packages:** Compze.Internals.SystemCE 0.32.0-internal (was 0.30.0-internal). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="4174936c6145d880e56882de4261378942ec2243" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.14.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.21.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.32.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.21.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.11.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.26.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

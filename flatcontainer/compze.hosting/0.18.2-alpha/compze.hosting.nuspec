@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Hosting</id>
+    <version>0.18.2-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Endpoint hosting for the Compze framework — endpoints, endpoint hosts, and the builder that capabilities such as the Tessaging and Typermedia pipelines plug into.</description>
+    <releaseNotes>- **`EndpointHost.StartAsync` names the endpoints that failed to start:** the `AggregateException` it throws when endpoints fail to start, one or several, says which endpoint failed with which type of failure, where its message was .NET's default, "One or more errors occurred.", followed by each failure's message. It still holds each failure, and .NET still appends their messages: "Endpoint 'Hub' (…) failed to start with IOException. (The file is in use.)" The same when a cancelled start's endpoints fail to start or to stop.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Tessaging 0.48.1-alpha (was 0.48.0-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="e7984e2aaa66f2ebbb6e27fff8d3b961223537e4" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.14.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="0.21.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="0.11.2-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.32.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging" version="[0.48.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.26.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.26.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Configuration.Json" version="9.0.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

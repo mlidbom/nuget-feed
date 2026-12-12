@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.DependencyInjection.Autofac</id>
+    <version>0.9.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Autofac dependency injection integration for the Compze framework.</description>
+    <releaseNotes>- **Implements Compze.DependencyInjection's `DisposeComponents()` and `DisposeComponentsAsync()`,** so that disposing the container first stops the singletons whose stop needs it.
+- **Requires newer minor versions of other Compze packages:** Compze.DependencyInjection 0.18.0-alpha (was 0.16.0-alpha), Compze.Internals.Logging 0.11.0-alpha (was 0.10.0-alpha), Compze.Internals.SystemCE 0.21.1-internal (was 0.20.1-internal). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="d63bbb0ece5bd3f35863e82319eabfcdb48b6685" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DependencyInjection" version="0.18.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="0.11.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.21.1-internal" exclude="Build,Analyzers" />
+        <dependency id="Autofac" version="8.3.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

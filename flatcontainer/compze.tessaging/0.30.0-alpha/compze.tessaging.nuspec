@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging</id>
+    <version>0.30.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Messaging infrastructure for the Compze framework including command, query, and event handling.</description>
+    <releaseNotes>- **A best-effort endpoint started again while its old instance still runs hands over to the new instance.** When the two instances meet through the registry they share, the one that started last runs on, and the registry, and so every other endpoint, lists only it. The other stops on a fatal failure that names the newer instance and the address it listens at, or its start fails with it. Before, across machines both stopped, and on one machine the old one stopped with a message calling it a misconfiguration. Which instance started last is told by the clocks of their machines, as for the order of their tevents. An exactly-once endpoint is unchanged: its process lock refuses a second instance at its start.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="3db1061a6d812088a7fbae723596ec4ce5f4e1ac" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.9.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.14.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="0.9.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.19.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.14.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="0.2.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.6.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.2" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.17.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.18.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.0-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.6.0-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Caching.Memory" version="9.0.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.DbPool</id>
+    <version>0.28.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze.DbPool</projectUrl>
+    <description>Empty databases on demand for integration testing etc. Supports SQL Server, MySQL and PostgreSQL</description>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze dbpool testing integration-testing database sql-server postgresql mysql</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.DbPool.git" commit="46e23784f2145820f98df04a88455e865f7d6113" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Threading" version="0.20.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

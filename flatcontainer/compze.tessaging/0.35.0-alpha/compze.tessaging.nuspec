@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging</id>
+    <version>0.35.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Messaging infrastructure for the Compze framework including command, query, and event handling.</description>
+    <releaseNotes>- **Breaking: once an engine's stop has begun, a unit of work that would begin publishing a tevent or sending a tommand through it is refused, at the publish or the send, with an `InvalidOperationException` that names what stopped, and rolls back.** An endpoint's stop, `IEndpoint.StopAsync` or its disposal, closes the endpoint to such units of work once its inbox has drained, and waits for those that began before to commit or roll back, before it drains the observers and releases its process lock. `ILocalTessagingEngine.StopAsync` does the same for a plain container's engine, which refused a publish only once its stop had completed. Before, a unit of work that the application ran itself through a stopped endpoint's container, such as a tommand through `IIndependentLocalTypermediaNavigator`, committed. Its caller then got a `router is stopped` failure although its work had committed, so a caller that tried again did the work twice. Its observers observed it, or, if the container's disposal had begun, lost it, with an `ObjectDisposedException` thrown at the disposal. And an exactly-once endpoint could write an outbox row after its next process had loaded its backlog, which held that process's delivery to the row's subscribers until it reconnected to them.
+- **Breaking: `IIndependentLocalTypermediaNavigator` refuses a tommand before its handler runs, once the engine's stop has begun.** A tuery still runs.
+- **Breaking: an observer, or a loopback tommand, that would begin publishing or sending while the stop drains the observers is refused too.** The observer's failure is reported as any observer's is. So stop the work that runs through an endpoint, or let it end, before stopping the endpoint: the stop waits, within its 30 seconds, for a unit of work that has begun publishing or sending.
+- **A tevent or tommand that a unit of work commits to the outbox after the endpoint's stop has stopped its router no longer fails the unit of work after its commit:** it waits in the outbox, and the endpoint's next start delivers it.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="2e645af13f9582b7d782927de47cf6f75a9cff81" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.12.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.17.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="0.11.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.21.1-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.16.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="0.2.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.7.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Caching.Memory" version="9.0.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

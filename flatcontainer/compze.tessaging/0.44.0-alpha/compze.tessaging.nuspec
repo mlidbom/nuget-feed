@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging</id>
+    <version>0.44.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Messaging infrastructure for the Compze framework including command, query, and event handling.</description>
+    <releaseNotes>- **Breaking: `IUnitOfWorkTeventPublisher` and `IIndependentTeventPublisher` refuse a taggregate's tevent, wrapped in its wrapper tevent or not, with an `ArgumentException`,** from `Publish` and `PublishAsync` alike, as `PublishAt` already did. So does `TommandHandlerResult`, given one to publish when its tommand completes. Only the taggregate publishes its tevents: published from anywhere else, a taggregate's tevent changes no taggregate, and tells subscribers of a change that never happened. Compze.Teventive's warning CompzeTeventive0007 catches it at build time; the refusal also catches what the warning can't see, such as a tevent held as an `ITevent`. Have the taggregate publish it, or publish a plain tevent instead. A taggregate store publishes its taggregates' tevents as before, through a publisher of its own, from Compze.Teventive 0.23.1-alpha: upgrade Compze.Tessaging.Abstractions, Compze.Tessaging and Compze.Teventive together.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Tessaging.Abstractions 0.20.0-alpha (was 0.19.0-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="d19476a97ea6d08db3486c52ccbf41898d38cee6" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.13.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.20.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="0.11.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.28.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.20.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="0.2.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.10.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.24.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.24.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Caching.Memory" version="9.0.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

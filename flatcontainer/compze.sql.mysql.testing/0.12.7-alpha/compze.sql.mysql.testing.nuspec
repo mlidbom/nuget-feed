@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Sql.MySql.Testing</id>
+    <version>0.12.7-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Test databases from a DbPool for Compze's named MySQL domain databases: MySqlTestDatabases() has a root container and its clones use them.</description>
+    <releaseNotes>- **Requires newer minor versions of other Compze packages:** Compze.DependencyInjection 0.20.0-alpha (was 0.19.1-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Sql.MySql 0.13.2-alpha (was 0.13.1-alpha), Compze.Sql.Testing 0.11.7-alpha (was 0.11.6-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="8373e0c2c3145f0ccc5f19d458866d95b95dd4b8" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DependencyInjection" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.MySql" version="[0.13.2-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.Testing" version="[0.11.7-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DbPool" version="0.28.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DbPool.MySql" version="0.28.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

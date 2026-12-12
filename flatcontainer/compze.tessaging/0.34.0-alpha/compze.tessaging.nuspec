@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging</id>
+    <version>0.34.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Messaging infrastructure for the Compze framework including command, query, and event handling.</description>
+    <releaseNotes>- **Breaking: the administration's times are `DateTimeOffset`s, with offset zero:** `FailedTessage.MarkedFailedUtc` and `ITessageMarkedFailed.MarkedFailedUtc` are `MarkedFailedAt`, `IAdministrationTeventsMayHaveBeenMissed.ReadFailedTessagesFromUtc` is `ReadFailedTessagesFrom`, and `EndpointAdministration.FailedTessagesMarkedSince` and `FailedTessagesOf` take a `DateTimeOffset`.
+- **Breaking: an endpoint's inbox runs on the endpoint's clock, the `TimeProvider` in its container, `TimeProvider.System` unless you register one.** When a scheduled tevent comes due, the times of failure marks, the delay before a failed tessage is tried again, how long a tessage has been failing, which a retry policy's time limit is measured against, and a nontransactional tommand handler's try limit all follow it. The delays between tries and the failing time ran on the machine's time before, whatever the inbox's clock. A test that registers Microsoft's `FakeTimeProvider` (Microsoft.Extensions.TimeProvider.Testing) moves them all, and moving it to or past a time something is due at wakes the inbox before the move returns; a test that freezes it holds back a failing tessage's next try until it moves it. Compze's own waits, such as for locks, connections and transport deadlines, stay on the machine's time.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Abstractions 0.12.0-alpha (was 0.11.0-alpha), Compze.DependencyInjection 0.17.0-alpha (was 0.16.0-alpha), Compze.Tessaging.Abstractions 0.16.0-alpha (was 0.15.0-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="640879832d87e8642d1741e8c5e450230bf723bc" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.12.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.17.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="0.11.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.21.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.16.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="0.2.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.7.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.6.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Caching.Memory" version="9.0.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

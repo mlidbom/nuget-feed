@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive.MemoryImageStateStore.MySql</id>
+    <version>0.7.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>The MySQL tables of Compze's memory image state store: MySqlMemoryImageStateStoreSqlLayer(), for a memory image state store kept in the tables of a MySQL domain database, which one memory image at a time uses.</description>
+    <releaseNotes>- **Registers `ITaggregateTables` with the store's SQL layer,** which holds the store's tables in the MySQL domain database for a batch: see Compze.Teventive.MemoryImageStateStore's changelog. Holding them advances the tables' ownership generation on the session that holds their lock, as a memory image's first load does, then runs the batch on that session.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Sql.Common 0.16.2-alpha (was 0.16.1-alpha), Compze.Sql.MySql 0.12.2-alpha (was 0.12.1-alpha), Compze.Teventive.MemoryImageStateStore 0.18.0-alpha (was 0.17.2-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze teventive taggregates memory-image mysql</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="c29524450a3e6b43e95a5b70f4ed8462293bc5e0" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Sql.Common" version="[0.16.2-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.MySql" version="[0.12.2-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.MemoryImageStateStore" version="[0.18.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="MySqlConnector" version="2.6.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive.MemoryImageStateStore</id>
+    <version>0.11.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>A memory image of taggregates: every taggregate held in memory for the container's life, rebuilt at its start from a snapshot of each, which JSON files, or a database's tables, keep. A taggregate store that keeps taggregates as their state, not their history.</description>
+    <releaseNotes>- **A store kept in the domain database's tables no longer loses a commit whose outcome is in doubt,** as when the connection to the database breaks while the database acknowledges the commit. The store kept the state from before the unit of work, and its next commit of the same taggregate could overwrite the committed row, losing that commit unnoticed. Now the store stops serving its state before the unit of work releases its taggregates' locks. The first use once no unit of work is open in the store reloads the committed rows and rebuilds the indexes; a use before that throws. A reload that fails leaves the store stopped, and a later use tries again.
+- **Each load from the tables waits for writes the database is still committing:** it reads in a transaction of its own, under a shared lock on the table, so it can't miss a commit still completing on the database server. A unit of work's commit runs the same SQL as before.
+- **Requires newer minor versions of other Compze packages:** Compze.Abstractions 0.11.0-alpha (was 0.10.0-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Teventive 0.16.2-alpha (was 0.16.1-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="b96b22c3008f0f0bca809f3bb9fbedbed0448365" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.11.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.16.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.20.1-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="0.15.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive" version="[0.16.2-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.20.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

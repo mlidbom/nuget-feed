@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.DbPool.MySql</id>
+    <version>0.33.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze.DbPool</projectUrl>
+    <description>Empty MySQL databases on demand for integration testing etc.</description>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze dbpool testing integration-testing database sql-server postgresql mysql</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.DbPool.git" commit="175e16f8bbc5769b873694e15ef4496af791819f" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DbPool.ServiceClient" version="[0.33.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DbPool" version="[0.33.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="MySqlConnector" version="2.6.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

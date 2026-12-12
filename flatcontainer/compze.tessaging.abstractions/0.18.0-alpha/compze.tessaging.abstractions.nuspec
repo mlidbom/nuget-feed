@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging.Abstractions</id>
+    <version>0.18.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>The tessage type system: the ITessage hierarchy Compze routes by type — tevents, tommands and tueries, the delivery-guarantee and transactional markers that classify them, the base types implementing them, and the validation holding tessage types to those rules. Depend on this to declare an application's tessages without depending on the Tessaging engine that delivers them.</description>
+    <releaseNotes>- **New: the package suppresses the .NET SDK's warnings that the structure of every tevent hierarchy breaks on purpose, where it does, and nowhere else:** CA1715, that an interface's name starts with `I`, and CA1034, that a nested type isn't visible, on the levels of every tevent hierarchy, plain ones included, and on the tevent classes nested in the tevent classes they derive from. It gives its suppressor to every C# project that reaches it, itself or through another package or project. A tevent file needs no `#pragma` or `.editorconfig` section for them. Compze.Teventive 0.21.0-alpha brought the suppression, but only to projects that referenced Compze.Teventive themselves, so a project that declares only plain tevents never had it.
+- **Requires newer minor versions of other Compze packages:** Compze.Internals.SystemCE 0.26.0-internal (was 0.22.0-internal), Compze.TypeIdentifiers 0.9.0-alpha (was 0.8.0-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="2aeeabc162aac5682c929e067778b43d7d918023" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.13.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.26.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.9.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.24.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

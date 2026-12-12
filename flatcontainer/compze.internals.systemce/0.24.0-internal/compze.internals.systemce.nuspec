@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Internals.SystemCE</id>
+    <version>0.24.0-internal</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>For Compze internal use only. Do not take a direct dependency on this package.</description>
+    <releaseNotes>- **`StartsWithOrdinal(char)`, `EndsWithOrdinal(char)` and `LastIndexOfOrdinal(char)`, on `string`,** with `using Compze.Internals.SystemCE;`: .NET's methods of those names with `StringComparison.Ordinal`. .NET 11 added `StartsWith`, `EndsWith` and `LastIndexOf` of a char with a `StringComparison`, so the analyzer now asks for one on the bare calls.
+- **`IndexOfOrdinal(char, int startIndex)` and `IndexOfOrdinal(string, int startIndex)`, on `string`:** .NET's `IndexOf` of those with `StringComparison.Ordinal`, the search starting at `startIndex`.
+- **Breaking: `GetHashcodeOrdinal` is renamed `GetHashCodeOrdinal`,** as .NET spells `GetHashCode`. A package built against the old name, such as Compze.DocumentDb 0.10.0-alpha and earlier, throws `MissingMethodException` beside this version: upgrade it with this one.
+- **`LinkedListCE.AddBefore` and `LinkedListCE.Replace` name the argument that is null** in the `ArgumentNullException` they throw, which named none.
+- **`TypeCE.Implements&lt;T&gt;()` of a `T` that is no interface says so:** it throws Compze.Contracts' `ArgumentAssertionFailedException`, an `ArgumentException`, naming the failed condition, where its `ArgumentException` held only the text `TImplemented`.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="34063063e940395f1884cafe435715a57299f55a" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.24.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

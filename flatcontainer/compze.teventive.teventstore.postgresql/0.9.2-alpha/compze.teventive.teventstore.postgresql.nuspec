@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive.TeventStore.PostgreSql</id>
+    <version>0.9.2-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>For Compze internal use only. Do not take a direct dependency on this package. PostgreSQL tevent-store backend for Compze.</description>
+    <releaseNotes>- **Internal: its reads of the database run through Compze.Sql.Common's reading operation,** `UseReader` and `ReadRows`, rather than executing a reader inside `UseCommand`, so that a query that takes long until its result begins to arrive says so in the log. Nothing else a consumer of this package sees changed.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Sql.Common 0.18.4-alpha (was 0.18.3-alpha), Compze.Sql.PostgreSql 0.12.9-alpha (was 0.12.8-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze event-sourcing teventstore postgresql</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="898398edc0b09211ab33dadb63257e82349980ec" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Sql.Common" version="[0.18.4-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.PostgreSql" version="[0.12.9-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.TeventStore.Abstractions" version="[0.14.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.Interning.PostgreSql" version="0.6.14-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.Interning" version="0.5.7-alpha" exclude="Build,Analyzers" />
+        <dependency id="Npgsql" version="9.0.4" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

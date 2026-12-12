@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging</id>
+    <version>0.29.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Messaging infrastructure for the Compze framework including command, query, and event handling.</description>
+    <releaseNotes>- **Breaking: Compze's transport protocol is at version 4.** Every process of a system whose endpoints and pure clients talk to each other upgrades together: a process of version 3 and one of version 4 refuse each other, each saying which version each speaks and which to upgrade. A best-effort tevent now names the endpoint instance that published it.
+- **A subscriber handles a publisher's best-effort tevents in the order they were published, also across the publisher's restarts and handovers to new processes.** Before, a tevent the old instance still had in flight could be handled after the new instance's, and after the start-notice handler that the new instance's start ran, overwriting what the handler read with older state. Now the subscriber finishes with the old instance first: it handles the one tevent the old instance may still be delivering, or sees its connection close, or waits for it at most ten seconds, which only an old instance that stays connected and delivers nothing makes it wait. Then it runs the start-notice handlers for the new instance and handles its tevents. What the old instance delivers after that is acknowledged and dropped, as best-effort allows. Which instance is newer is decided by when each started, by the clocks of the machines they run on.
+- **When a newer instance of a publisher is gone and an older one runs on, the subscriber handles the older one's tevents again, and runs its start-notice handlers for it,** as when a new process crashed and the old one goes on serving. Until the subscriber has seen the newer instance's connection end, the older one's tevents are dropped.
+- **The recommended way to keep what a subscriber knows about a publisher: read it in the start-notice handler (`OnDeliveryStartedOrResumedFrom`), and apply the publisher's tevents from then on.** The delivery guarantees page says so.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="4fe5670a3d8c7e5a7de126b2753f36408aa70919" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.9.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.14.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="0.9.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.19.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.14.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="0.2.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.6.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.2" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.17.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.18.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.0-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.6.0-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Caching.Memory" version="9.0.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

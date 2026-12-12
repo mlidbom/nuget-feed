@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive.TeventStore.MicrosoftSql</id>
+    <version>0.8.27-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>For Compze internal use only. Do not take a direct dependency on this package. SQL Server tevent-store backend for Compze.</description>
+    <releaseNotes>- **Built against Compze.SystemCE 0.1.0-beta,** released from [mlidbom/Compze.Utilities](https://github.com/mlidbom/Compze.Utilities), where the conveniences of Compze.Internals.SystemCE that it uses moved. Nothing a consumer of this package sees changed.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Sql.Common 0.17.5-alpha (was 0.17.4-alpha), Compze.Sql.MicrosoftSql 0.13.4-alpha (was 0.13.3-alpha), Compze.Teventive.TeventStore.Abstractions 0.13.2-alpha (was 0.13.1-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze event-sourcing teventstore sqlserver</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="f5447b38a63866009f9e9ca77e9a741dce5ee82f" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Sql.Common" version="[0.17.5-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.MicrosoftSql" version="[0.13.4-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.TeventStore.Abstractions" version="[0.13.2-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.Interning.MicrosoftSql" version="0.6.9-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.Interning" version="0.5.6-alpha" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Data.SqlClient" version="6.1.3" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

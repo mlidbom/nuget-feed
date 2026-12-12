@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Compze.DbPool.Service</id>
+    <version>0.27.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze.DbPool</projectUrl>
+    <description>The DbPool service: one process on a trusted network that owns the PostgreSQL, MySQL and SQL Server instances it is configured with, and lends their empty test databases to the DbPools of every machine there, over a TCP protocol of its own. A .NET tool, run in the foreground, as a Windows service, or as a scheduled task that starts when its user logs on.</description>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze dbpool testing integration-testing database sql-server postgresql mysql</tags>
+    <packageTypes>
+      <packageType name="DotnetTool" />
+    </packageTypes>
+    <repository type="git" url="https://github.com/mlidbom/Compze.DbPool.git" commit="61a40e8a893f229ee29736382ce31438b2963101" />
+    <frameworkReferences>
+      <group targetFramework="net11.0">
+        <frameworkReference name="Microsoft.AspNetCore.App" />
+      </group>
+    </frameworkReferences>
+  </metadata>
+</package>

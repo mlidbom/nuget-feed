@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging</id>
+    <version>0.28.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Messaging infrastructure for the Compze framework including command, query, and event handling.</description>
+    <releaseNotes>- **Exactly-once endpoints join a SQL Server, PostgreSQL or MySQL domain database.** Compze dropped SQLite: it runs one writer at a time, so it could never be a fully supported persistence layer. Compze.Tessaging.Sqlite is discontinued: its last version, 0.10.29-alpha, requires this package's 0.27.5-alpha exactly, so an application on SQLite stays there.
+- **Breaking: `EndpointConfiguration.ConnectionStringName` is removed.** Only SQLite's domain database read its connection string by that key, `HostedEndpoint.&lt;name&gt;.ConnectionString`. A server's domain database is declared by the name of its connection string, such as `PgSqlDomainDatabase("Accounts")`.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="8fc8ce9bff89353dc5d3c9c5f4367bcd963667cd" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.9.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.14.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="0.9.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.19.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.14.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="0.2.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.6.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.7.2" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.17.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.18.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.0-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.6.0-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Caching.Memory" version="9.0.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

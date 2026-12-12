@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Serialization.SystemTextJson</id>
+    <version>0.5.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Compze's serializer on System.Text.Json, for Tessaging, Typermedia, the tevent store, the document db and taggregate snapshots.</description>
+    <releaseNotes>- **A `List&lt;T&gt;`, `HashSet&lt;T&gt;` or `Dictionary&lt;TKey, TValue&gt;` behind the BCL's collection interface it is read back as, such as `IReadOnlyList&lt;T&gt;`, and the list a collection expression makes for the list interface it is declared as, `[]` included, are written as System.Text.Json writes them, with no `$type`, so their item types need no mapping.** Until now each was written with its `$type`, which needed its item types mapped: a memory image row holding an `IReadOnlyList` of an enum that no type mapper maps failed its unit of work. Each reads back as a value of the type written, and a collection expression's list as the `List&lt;T&gt;` of the same items, as before. Any other collection behind an interface keeps its `$type` and reads back as its own type: an array, an immutable collection, a collection of the consumer's own, and a collection expression whose items are of a type derived from the declared item type. What was stored with a `$type` reads as before, and earlier versions read what this one writes. An `Array.Empty&lt;T&gt;()` behind a list interface is taken for the empty collection expression the compiler makes it for, and reads back as an empty `List&lt;T&gt;`, not an array.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="9e6f4b434e524406fc70c641d492bea8bec140f3" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.13.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging" version="[0.40.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.TeventStore.Abstractions" version="[0.13.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive" version="[0.20.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="[0.8.0-alpha]" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Serialization.SystemTextJson</id>
+    <version>0.4.26-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Compze's serializer on System.Text.Json, for Tessaging, Typermedia, the tevent store, the document db and taggregate snapshots.</description>
+    <releaseNotes>- **A container's serializers share their System.Text.Json options:** the Tessaging, Typermedia, document db and taggregate snapshot serializers of a container use one options instance, so System.Text.Json builds each type's contract once in the container rather than once in each serializer. The tevent store's serializer keeps its own. In a benchmark of a container that writes and reads a note through three of them, its first serializations took half the processor time and 40% less memory.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="2b2a08eda0a023a69061321dc58d84ce8541909e" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.12.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging" version="[0.35.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.TeventStore.Abstractions" version="[0.13.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive" version="[0.18.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="[0.7.0-alpha]" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

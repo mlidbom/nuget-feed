@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging.Hosting.Testing</id>
+    <version>0.15.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Hosts test endpoints on a shared root with explicit transport and persistence, private discovery and tracking of tessages in flight.</description>
+    <releaseNotes>- **`TestingEndpointHost.EnvironmentWithoutItsEndpointRegistry` lets an endpoint discover as its production composition has it discover.** It gives the endpoint everything `Environment` does but a place in the host's private registry: the host's tracking of tessages in flight, the transport and the domain database. Decorate it with the endpoint's own discovery, such as `DiscoverEndpointsThrough` another application's registry, and register the endpoint in the decorator. See the README.
+- **`AwaitEndpointsHaveMetEachOtherAsync` awaits only the endpoints in the host's registry:** those registered in `Environment`, or in a decorator of it. An endpoint in `EnvironmentWithoutItsEndpointRegistry` is left out, neither awaited nor waited for.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="8f0a954be1423c3fc50551d18f748dae49a0d37f" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DependencyInjection" version="0.16.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Hosting" version="[0.14.3-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.20.1-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging" version="[0.32.3-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

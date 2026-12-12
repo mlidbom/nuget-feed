@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Sql.MySql.Testing</id>
+    <version>0.15.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Test databases from a DbPool for Compze's named MySQL domain databases: MySqlTestDatabases() has a root container and its clones use them.</description>
+    <releaseNotes>- **Uses DbPool 0.33.0-alpha,** whose client says what it saw when a request to the DbPool service got no answer: that it connected and sent the request, and that no answer came within 45 seconds. It no longer guesses that an older service or another program listens there. [DbPool 0.32.0-alpha release notes](https://github.com/mlidbom/Compze.DbPool/releases/tag/v0.32.0-alpha), [0.33.0-alpha](https://github.com/mlidbom/Compze.DbPool/releases/tag/v0.33.0-alpha).
+- **Requires newer minor versions of other Compze packages:** Compze.DbPool 0.33.0-alpha (was 0.31.1-alpha), Compze.DbPool.MySql 0.33.0-alpha (was 0.31.1-alpha), Compze.DependencyInjection 0.22.0-alpha (was 0.21.0-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Sql.MySql 0.13.10-alpha (was 0.13.9-alpha), Compze.Sql.Testing 0.14.0-alpha (was 0.13.4-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="69066a96577060f86a4001b4d13e795ac01e9fce" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DependencyInjection" version="0.22.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.MySql" version="[0.13.10-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.Testing" version="[0.14.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DbPool" version="0.33.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DbPool.MySql" version="0.33.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

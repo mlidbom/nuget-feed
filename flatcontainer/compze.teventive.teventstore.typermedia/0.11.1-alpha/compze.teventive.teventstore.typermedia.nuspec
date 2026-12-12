@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive.TeventStore.Typermedia</id>
+    <version>0.11.1-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Typermedia API bridge for the Compze event store — exposes event store operations as Typermedia tueries and tommands.</description>
+    <releaseNotes>- **Built against Compze.Teventive's gets for update that take a cancellation token:** `TueryApi.GetForUpdate` calls `ITaggregateStoreUpdater.GetForUpdate`, whose signature changed, so this version requires the Compze.Teventive that has it. Nothing a consumer of this package sees changed.
+- **Requires newer minor versions of other Compze packages:** Compze.Teventive 0.26.0-alpha (was 0.25.0-alpha), Compze.Teventive.TeventStore 0.20.0-alpha (was 0.19.0-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="d9ae5497a3cea7f1db8eef08cd3b8aca3c3df51a" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.14.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="0.21.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging" version="0.47.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.TeventStore.Abstractions" version="0.14.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.TeventStore" version="0.20.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive" version="0.26.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="0.2.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Teventive.TeventStore.Typermedia</id>
+    <version>0.10.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Typermedia API bridge for the Compze event store — exposes event store operations as Typermedia tueries and tommands.</description>
+    <releaseNotes>- **Breaking: `HandleTaggregate&lt;TTaggregate, TTevent&gt;` takes the factory of empty instances the tevent store declares the class with,** handed the container's `TaggregateDependencies`: `HandleTaggregate&lt;User, IUserTevent&gt;(dependencies =&gt; new User(dependencies))`.
+- **Breaking: `TommandApi.Add(taggregate)` becomes `TommandApi.Create&lt;TTaggregate&gt;()`,** a tommand whose result is a new, empty taggregate that the unit of work holds, as `ITaggregateStoreUpdater.Create` gives.
+- **Requires newer minor versions of other Compze packages:** Compze.Abstractions 0.12.0-alpha (was 0.8.0-alpha), Compze.DependencyInjection 0.17.0-alpha (was 0.13.0-alpha), Compze.Tessaging 0.34.0-alpha (was 0.19.0-alpha), Compze.Teventive 0.17.0-alpha (was 0.12.0-alpha), Compze.Teventive.TeventStore 0.15.0-alpha (was 0.11.1-alpha), Compze.Teventive.TeventStore.Abstractions 0.13.0-alpha (was 0.10.0-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="640879832d87e8642d1741e8c5e450230bf723bc" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.12.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="0.17.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging" version="0.34.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.TeventStore.Abstractions" version="0.13.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive.TeventStore" version="0.15.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive" version="0.17.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="0.2.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

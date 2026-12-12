@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Internals.SystemCE</id>
+    <version>0.23.0-internal</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>For Compze internal use only. Do not take a direct dependency on this package.</description>
+    <releaseNotes>- **Ordinal comparisons that ignore case, on `string`,** with `using Compze.Internals.SystemCE;`: `EqualsOrdinalIgnoreCase`, `ContainsOrdinalIgnoreCase`, `StartsWithOrdinalIgnoreCase` and `EndsWithOrdinalIgnoreCase`, each as .NET's method of that name with `StringComparison.OrdinalIgnoreCase`. `EqualsOrdinalIgnoreCase` takes a nullable string on both sides, as `string.Equals(a, b, StringComparison.OrdinalIgnoreCase)` does: two nulls are equal, a null and a string are not, and it may be called on a null.
+- **`IndexOfOrdinal(string)`,** beside `IndexOfOrdinal(char)`: .NET's `IndexOf(string)` compares by the current culture's rules.
+- **Each of the `*Ordinal` helpers on `string` has a doc comment,** which says how it compares.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="e3864cb1e4709a20c467bda2eca8141ab99f47ca" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Contracts" version="0.7.3" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.24.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.6.1-beta" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>
