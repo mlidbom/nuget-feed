@@ -1,13 +1,17 @@
-name: Prune versions nuget.org has listed for a week
+name: Prune the versions the feed no longer needs
 on:
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       dry-run:
-        description: Report what it would delete, without deleting
+        description: Report what it would delete, and try the deletions on the runner's copy of the feed, publishing nothing
         type: boolean
         default: true
+      as-of:
+        description: With a dry run, plan as a run at this UTC time would, such as 2026-12-20. Empty for now
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -17,7 +21,7 @@ concurrency: prune
 jobs:
   prune:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,7 +29,12 @@ jobs:
       - uses: ./.github/actions/check-out-feed
         with:
           repository: ${{ github.repository }}
-      - name: Delete versions nuget.org has listed for a week, and name those it lacks a day on
+      - name: Delete each version that isn't recent, among its package's newest, or a dependency of a kept version
         env:
-          DRY_RUN: ${{ inputs.dry-run && '--dry-run' || '' }}
-        run: python3 scripts/prune.py published-feed $DRY_RUN
+          DRY_RUN: ${{ inputs.dry-run }}
+          AS_OF: ${{ inputs.as-of }}
+        run: |
+          arguments=()
+          if [ "$DRY_RUN" = true ]; then arguments+=(--dry-run --trial); fi
+          if [ -n "$AS_OF" ]; then arguments+=(--as-of "$AS_OF"); fi
+          python3 scripts/prune.py published-feed "${arguments[@]}"
