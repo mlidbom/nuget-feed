@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Abstractions</id>
+    <version>0.17.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Core abstractions for the Compze framework: entity IDs, message type contracts, serialization interfaces, and type mapping infrastructure.</description>
+    <releaseNotes>- Compze.Threading now releases independently of Compze.Threading.Interprocess. If you also use Interprocess, pair its 0.28.0-alpha release with Threading 0.28.0.
+- **Requires newer minor versions of other Compze packages:** Compze.DependencyInjection 0.24.0-alpha (was 0.23.0-alpha), Compze.Internals.SystemCE 0.36.0-internal (was 0.35.0-internal), Compze.Threading 0.28.0 (was 0.27.0-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="f52f34d6374b12549e8dacbdabab1337ba82e117" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DependencyInjection" version="0.24.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.36.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.13.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.28.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

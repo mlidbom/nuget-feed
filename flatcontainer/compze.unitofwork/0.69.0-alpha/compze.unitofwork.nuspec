@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.UnitOfWork</id>
+    <version>0.69.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Compze's unit of work: one dependency injection scope paired with one System.Transactions transaction, begun and completed together, so the work either commits as a whole or rolls back as a whole.</description>
+    <releaseNotes>- **The first release: the unit of work, out of Compze.DependencyInjection.** `IUnitOfWorkResolver`, `UnitOfWorkId` and
+  the `ExecuteUnitOfWork` and `ExecuteUnitOfWorkAsync` runners moved here unchanged, into the namespace `Compze.UnitOfWork`:
+  a code file that uses them needs `using Compze.UnitOfWork;`. The runners on an `IScopeFactory` are on
+  `IScopeFactoryUnitOfWorkRunner`, and those on an `IDependencyInjectionContainer` on
+  `IDependencyInjectionContainerUnitOfWorkRunner`. `UnitOfWorkResolver` is no longer public: a unit of work begins with
+  `ExecuteUnitOfWork`.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="0f85e87c7ffb0e17b6c89f151ec90a208270101c" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DependencyInjection" version="[0.69.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemBX" version="[0.69.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.30.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.8.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

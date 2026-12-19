@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Loynks</id>
+    <version>0.1.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Loynks</projectUrl>
+    <description>Find links to files and C# declarations in text and resolve them against live Git worktrees and ordinary folders.</description>
+    <tags>csharp git worktrees symbols navigation</tags>
+    <repository type="git" url="https://github.com/mlidbom/Loynks" commit="a61a64b50d44524b2045bf2a73b68586dc0c65f6" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Threading" version="0.28.0" exclude="Build,Analyzers" />
+        <dependency id="LibGit2Sharp" version="0.32.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.CodeAnalysis.CSharp" version="5.12.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

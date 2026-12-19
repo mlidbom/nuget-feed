@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.UnitOfWork</id>
+    <version>0.72.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Compze's unit of work: one dependency injection scope paired with one System.Transactions transaction, begun and completed together, so the work either commits as a whole or rolls back as a whole.</description>
+    <releaseNotes>- When a unit of work owns its transaction, its runner can now report a failure from the Tessaging engine
+  after transaction cleanup. The failure still reaches the caller of `IScopeFactoryUnitOfWorkRunner.ExecuteUnitOfWork`
+  or `IScopeFactoryUnitOfWorkRunner.ExecuteUnitOfWorkAsync` after the write commits.
+- Requires Compze.DependencyInjection 0.69.2-alpha. When the container closes during a commit,
+  `IScopeFactoryUnitOfWorkRunner.ExecuteUnitOfWork` can now finish without throwing `System.ObjectDisposedException`
+  after a successful commit.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="20625ddd84053bcefb241219dc3226a83187d376" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Internals.SystemBX" version="[0.72.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="0.69.2-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.30.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.8.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

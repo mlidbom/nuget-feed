@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Serialization.SystemTextJson.Testing</id>
+    <version>0.71.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Serialization samples for a consumer's specifications: the JSON Compze's stores wrote of its types, kept in files and read back by every later build, so that a change that would keep a new build from reading what an earlier build stored fails before it ships.</description>
+    <releaseNotes>- **Requires newer patch versions of other Compze packages:** Compze.TypeIdentifiers 0.70.1-alpha (was 0.70.0-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="8662a680e02b4011ecfdf61dc9d1b05da7457c54" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Serialization.SystemTextJson" version="[0.71.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.71.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive" version="[0.71.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.70.1-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

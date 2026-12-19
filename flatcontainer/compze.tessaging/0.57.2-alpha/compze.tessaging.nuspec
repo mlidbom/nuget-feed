@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging</id>
+    <version>0.57.2-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Messaging infrastructure for the Compze framework including command, query, and event handling.</description>
+    <releaseNotes>- **An at-least-once tommand the endpoint can't deserialize is marked failed at its first try.** A nontransactional
+  tommand was deserialized as its handling began, and nothing caught what that threw: one tommand the endpoint couldn't
+  read stopped the endpoint, and the other endpoints of its host, at every start. Now its failed try is recorded, and it is
+  marked failed with an empty result, since neither its `RetryPolicy` nor its `OnGivingUp` can be asked without the
+  tommand. Under `RetryPolicy.RetryForever` it is tried again, for a deployment that can read it, as an exactly-once
+  tessage is.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="9d17aef01c1fb8b17cf43ace959a20e286ae2039" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.18.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.25.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="0.14.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemBX" version="0.37.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.27.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="0.2.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.14.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.29.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.29.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Caching.Memory" version="9.0.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

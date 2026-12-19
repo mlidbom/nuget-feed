@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Internals.SystemBX</id>
+    <version>0.37.0-internal</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>For Compze internal use only. Do not take a direct dependency on this package.</description>
+    <releaseNotes>- **Breaking: renamed from Compze.Internals.SystemCE, and its bux classes are marked BX, not CE:** BX marks a bux, our word
+  for beautifying, simplifying extensions for another library. Take the package Compze.Internals.SystemBX in place of
+  Compze.Internals.SystemCE, and rename:
+  - **The namespaces:** `Compze.Internals.SystemCE` is `Compze.Internals.SystemBX`, and each `CE` below it is `BX`:
+    `CollectionsBX.GenericBX`, `DiagnosticsBX`, `IOBX`, `LinqBX`, `ReflectionBX`, `ThreadingBX`, `ThreadingBX.TasksBX` and
+    `TransactionsBX`.
+  - **The classes:** `AssemblyCE`, `CastCE`, `DateTimeCE`, `DirectoryCE`, `DirectoryInfoCE`, `EnumCE`, `EnumerableCE`,
+    `FileSystemInfoCE`, `LinkedListCE`, `ObjectCE`, `PathCE`, `ReadOnlyDictionaryCE`, `ReadonlyCollectionsCE`, `StringCE`,
+    `SyncOrAsyncCE`, `TaskCE`, `TimeSpanCE`, `TransactionCE` and `TypeCE` end in `BX`; `DisposableCECollections` is
+    `DisposableBXCollections`, `TaskCEExceptionHandling` is `TaskBXExceptionHandling`, and `TransactionScopeCe` is
+    `TransactionScopeBX`. `ObjectCE.ToStringCE` is `ObjectBX.ToStringBX`.
+  - **`IAsyncLockCE` is `IAsyncLock`:** our own lock over `SemaphoreSlim`, not a bux, so it has no mark.
+  An extension method called as one compiles unchanged once its namespace is renamed, but code compiled against
+  0.36.1-internal must be rebuilt.
+- **Built against Compze.SystemBX 0.5.0-beta, which was Compze.SystemCE 0.4.0-beta,** with Compze.Unit 0.8.0, whose `Unit`
+  is in the root namespace `Compze`, Compze.Underscore 0.8.0 and the Threading family 0.29.0, released from
+  [mlidbom/Compze.Utilities](https://github.com/mlidbom/Compze.Utilities). Their changelogs say what else a consumer renames.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="9f86bcc0765beb8c64adc5f04d6e2f376a44b8e0" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Contracts" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.SystemBX" version="0.5.0-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.29.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.8.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

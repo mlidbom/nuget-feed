@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging</id>
+    <version>0.65.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Messaging infrastructure for the Compze framework including command, query, and event handling.</description>
+    <releaseNotes>- **Breaking.** Once a plain container has created its local Tessaging engine, synchronous disposal throws
+  `System.InvalidOperationException` until the engine has stopped. Nothing is disposed. Await
+  `ILocalTessagingEngine.StopAsync` first to dispose synchronous components on the calling thread, or use
+  `await using` to let `IAsyncDisposable.DisposeAsync` stop the engine and drain observers before disposal.
+- Asynchronous inbox operations now await disposal of their scopes. Replacing a peer connection awaits the old
+  sender before starting the replacement, without holding the router's lock.
+- A failed endpoint build rethrows the original exception. Cleanup of the partial container can finish in the
+  background. A retry can meet a resource the previous build is still releasing.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="29c128b0ac8cde0d0487f4843430edce63fdc41e" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="[0.65.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DependencyInjection" version="[0.65.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.Logging" version="[0.65.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemBX" version="[0.65.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.65.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers.DependencyInjection" version="[0.65.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="[0.65.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.30.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading.Interprocess" version="0.30.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Caching.Memory" version="9.0.9" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

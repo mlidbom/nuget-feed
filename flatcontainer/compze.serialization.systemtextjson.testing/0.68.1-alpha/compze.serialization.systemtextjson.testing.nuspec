@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Serialization.SystemTextJson.Testing</id>
+    <version>0.68.1-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Serialization samples for a consumer's specifications: the JSON Compze's stores wrote of its types, kept in files and read back by every later build, so that a change that would keep a new build from reading what an earlier build stored fails before it ships.</description>
+    <releaseNotes>- **A stored member holds a value when any sample holds a value in it for its type, wherever the type sits.** The check
+  of members that no sample holds a value in judged each member by its path, so a type held in two places, such as an
+  image's text that a real image never has where the same type's text is filled elsewhere, had to be given a value it
+  can't have. Values of collections and dictionaries behind an interface are now followed to their types too.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="f3a4d1f5b8782c5ae2087cae0e38eba1db1e117e" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Serialization.SystemTextJson" version="[0.68.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Tessaging.Abstractions" version="[0.68.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.Teventive" version="[0.68.1-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="[0.68.1-alpha]" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

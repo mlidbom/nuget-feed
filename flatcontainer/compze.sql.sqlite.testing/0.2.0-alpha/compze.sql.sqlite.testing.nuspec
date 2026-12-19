@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Sql.Sqlite.Testing</id>
+    <version>0.2.0-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>Test databases from a DbPool for Compze's named SQLite domain databases: SqliteTestDatabases() and SqliteMemoryTestDatabases() have a root container and its clones use them.</description>
+    <releaseNotes>- **Built against DbPool 0.18.0-alpha, whose SQLite pools name their machine-wide state file and their databases by the file format of Compze.Threading.Interprocess too,** so pools on versions of Compze.Threading.Interprocess with different file formats, as in two checkouts of different ages on one machine, share neither. [DbPool's changelog](https://github.com/mlidbom/Compze.DbPool/blob/main/CHANGELOG.md).
+- **Requires newer minor versions of other Compze packages:** Compze.DbPool 0.18.0-alpha (was 0.16.0-alpha), Compze.DbPool.Sqlite 0.18.0-alpha (was 0.16.0-alpha). Upgrading to this version upgrades each package listed here too, so their changelogs apply to this upgrade as well.
+- **Requires exact versions of the Compze packages whose internals it uses:** Compze.Sql.Testing 0.2.0-alpha (was 0.1.5-alpha). Upgrading to this version upgrades each package listed here to exactly that version, so their changelogs apply to this upgrade as well.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="9d7c6c6ecad1c08a30cf8be6ced8ac1502b5a40e" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.DependencyInjection" version="0.14.1-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.Sqlite" version="0.11.11-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Sql.Testing" version="[0.2.0-alpha]" exclude="Build,Analyzers" />
+        <dependency id="Compze.DbPool" version="0.18.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.DbPool.Sqlite" version="0.18.0-alpha" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Mavalonia</id>
+    <version>0.19.1</version>
+    <authors>MagnusLidbom</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Mavalonia</projectUrl>
+    <description>Controls for Avalonia for writing and reading messages in markdown, such as in an AI chat: MarkdownEditor, a WYSIWYG markdown editor that switches quickly between the markdown's source and the markdown rendered, and MarkdownView, which shows markdown to be read and copies what is selected in it as the text that is seen, with its markdown beside it, or as markdown.</description>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>avalonia markdown editor wysiwyg viewer controls</tags>
+    <repository type="git" url="https://github.com/mlidbom/Mavalonia" commit="6e16cdf46978ea8f1fa6bb577d1676389deb479c" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="AngleSharp" version="1.11.0" exclude="Build,Analyzers" />
+        <dependency id="Avalonia" version="12.1.5" exclude="Build,Analyzers" />
+        <dependency id="Avalonia.AvaloniaEdit" version="12.0.0" exclude="Build,Analyzers" />
+        <dependency id="Markdig" version="1.6.0" exclude="Build,Analyzers" />
+        <dependency id="TextMateSharp.Grammars" version="2.0.5" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

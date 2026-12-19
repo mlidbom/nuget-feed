@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.Tessaging.Abstractions</id>
+    <version>0.26.1-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze</projectUrl>
+    <description>The tessage type system: the ITessage hierarchy Compze routes by type — tevents, tommands and tueries, the delivery-guarantee and transactional markers that classify them, the base types implementing them, and the validation holding tessage types to those rules; and the endpoint identities and typermedia navigation specifications a tapi names: the assembly of a subsystem's tessages, which its clients compile against. Depend on this to declare an application's tessages, name its endpoints and publish its navigations without depending on the Tessaging engine that delivers them.</description>
+    <releaseNotes>- **The documentation of the tevent publishers and the tommand senders says when the durable rows are written:** as the
+  caller's unit of work commits, not as the tessage is published or sent, and that the cancellation token covers the
+  participating handlers and the wait for a receiver, not the write. Compze.Tessaging made that change.</releaseNotes>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <tags>compze messaging event-sourcing cqrs</tags>
+    <repository type="git" url="https://github.com/mlidbom/Compze.git" branch="refs/heads/main" commit="ad00b53f377bbd2535f72e7479e757899a0aa184" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Abstractions" version="0.17.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Internals.SystemCE" version="0.36.0-internal" exclude="Build,Analyzers" />
+        <dependency id="Compze.TypeIdentifiers" version="0.13.0-alpha" exclude="Build,Analyzers" />
+        <dependency id="Compze.Contracts" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.28.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

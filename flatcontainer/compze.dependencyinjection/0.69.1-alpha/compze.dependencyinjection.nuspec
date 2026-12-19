@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Compze.DependencyInjection</id>
+    <version>0.69.1-alpha</version>
+    <authors>Lidbom Solutions AB</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <icon>compze-icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/mlidbom/Compze.DependencyInjection</projectUrl>
+    <description>Package Description</description>
+    <copyright>Copyright (c) Lidbom Solutions AB. All rights reserved.</copyright>
+    <repository type="git" url="https://github.com/mlidbom/Compze.DependencyInjection.git" branch="refs/heads/main" commit="fb6e415b798a58376386c98d4d4e7c4885928a16" />
+    <dependencies>
+      <group targetFramework="net11.0">
+        <dependency id="Compze.Contracts" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.SystemBX" version="0.6.0-beta" exclude="Build,Analyzers" />
+        <dependency id="Compze.Threading" version="0.30.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Underscore" version="0.8.0" exclude="Build,Analyzers" />
+        <dependency id="Compze.Unit" version="0.8.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>
