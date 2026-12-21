@@ -1,4 +1,4 @@
-#:package SleetLib@7.2.0
+#:package SleetLib@8.1.0
 // Deletes the versions named on standard input, one "<id> <version>" a line, from a Sleet feed, in one commit.
 // `sleet delete` deletes one version a run, reading the whole feed and rewriting its indexes each time: on 2026-12-12, on
 // a workstation, it deleted 20 versions in 77 s. This reads and rewrites them once, however many versions go: it deleted

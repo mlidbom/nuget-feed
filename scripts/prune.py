@@ -4,13 +4,15 @@ import argparse
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+import gzip
 import json
 import os
 from pathlib import Path
+import subprocess
 import time
+from urllib.request import urlopen
 
 from packages import Package
-from update_pages import change_snapshot, delete_versions, sleet
 from versions import VersionRange, version_order
 
 RECENT = timedelta(days=7)
@@ -34,18 +36,25 @@ class FeedVersion:
         return f"{self.package.id} {self.package.version}"
 
 
-def feed_versions(pages):
+def get_json(url):
+    with urlopen(url, timeout=30) as response:
+        body = response.read()
+        return json.loads(gzip.decompress(body) if response.headers.get("Content-Encoding") == "gzip" else body)
+
+
+def feed_versions(index):
     """Each version the feed serves, with the time Sleet added it and the dependencies its nuspec states, for every
     target framework."""
-    for versions_file in sorted((pages / "flatcontainer").glob("*/index.json")):
-        package_id = versions_file.parent.name
-        for version in json.loads(versions_file.read_text())["versions"]:
-            registration = json.loads((pages / "registration" / package_id / f"{version}.json").read_text())
-            groups = registration["sleet:catalogEntry"].get("dependencyGroups", [])
-            dependencies = {Dependency(dependency["id"].lower(), VersionRange.parse(dependency.get("range")))
-                            for group in groups for dependency in group.get("dependencies", [])}
-            yield FeedVersion(Package(package_id, version), datetime.fromisoformat(registration["published"]),
-                              tuple(sorted(dependencies, key=lambda it: it.id)))
+    feed = index.removesuffix("index.json")
+    for package_id in sorted(package_id.lower() for package_id in get_json(f"{feed}sleet.packageindex.json")["packages"]):
+        for page in get_json(f"{feed}registration/{package_id}/index.json")["items"]:
+            for entry in (item["catalogEntry"] for item in page["items"]):
+                dependencies = {Dependency(dependency["id"].lower(), VersionRange.parse(dependency.get("range")))
+                                for group in entry.get("dependencyGroups", [])
+                                for dependency in group.get("dependencies", [])}
+                yield FeedVersion(Package(package_id, entry["version"].lower().split("+")[0]),
+                                  datetime.fromisoformat(entry["published"]),
+                                  tuple(sorted(dependencies, key=lambda it: it.id)))
 
 
 class PruningPlan:
@@ -151,48 +160,38 @@ class PruningPlan:
                 print("\n".join(lines), file=output)
 
 
-def plan_for(pages, now=None):
-    plan = PruningPlan(list(feed_versions(pages)), now or datetime.now(timezone.utc))
+def plan_for(index, now=None):
+    plan = PruningPlan(list(feed_versions(index)), now or datetime.now(timezone.utc))
     plan.assert_everything_kept_restores_as_before()
     return plan
 
 
-def delete_what_is_not_kept(pages, plan):
-    """Delete the versions the plan doesn't keep from this checkout of the feed, and fail unless Sleet finds the feed
-    valid afterwards."""
+def delete_what_is_not_kept(plan):
+    """Delete the versions the plan doesn't keep, in one Sleet commit (DeleteVersions.cs), and fail unless Sleet finds the
+    feed valid afterwards."""
     started = time.monotonic()
-    delete_versions(pages, [version.package for version in plan.all_deleted])
-    sleet(pages, "validate")
+    if plan.all_deleted:
+        subprocess.run(["dotnet", "run", str(Path(__file__).with_name("DeleteVersions.cs")), "--", "sleet.json", "feed"],
+                       input="".join(f"{version.name}\n" for version in plan.all_deleted), text=True, check=True)
+    subprocess.run(["sleet", "validate", "--source", "feed"], check=True)
     print(f"Deleted {len(plan.all_deleted)} version(s) in {time.monotonic() - started:.0f} s. Sleet finds the feed valid.",
           flush=True)
 
 
-def prune(feed, dry_run, trial, as_of):
-    if dry_run:
-        plan = plan_for(feed, as_of)
-        plan.report(dry_run=True)
-        if trial:
-            delete_what_is_not_kept(feed, plan)
-        return
-
-    def delete_from_latest(pages):
-        plan = plan_for(pages)
-        plan.report(dry_run=False)
-        delete_what_is_not_kept(pages, plan)
-
-    change_snapshot(feed, delete_from_latest, "Delete packages")
+def prune(index, dry_run, as_of):
+    plan = plan_for(index, as_of)
+    plan.report(dry_run)
+    if not dry_run:
+        delete_what_is_not_kept(plan)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("feed", type=Path, help="A checkout of the feed's gh-pages branch with push access")
-    parser.add_argument("--dry-run", action="store_true", help="Report without changing the published feed")
-    parser.add_argument("--trial", action="store_true",
-                        help="With --dry-run: delete from this checkout too, never pushing it, to time the deletions"
-                             " and validate what remains")
+    parser.add_argument("index", help="The feed's service index, https://nuget.deskmancer.com/index.json")
+    parser.add_argument("--dry-run", action="store_true", help="Report without deleting anything")
     parser.add_argument("--as-of", type=datetime.fromisoformat,
                         help="With --dry-run: plan as a run at this UTC time would, such as 2026-12-20")
     args = parser.parse_args()
-    if (args.as_of or args.trial) and not args.dry_run:
-        parser.error("--as-of and --trial are for dry runs: give --dry-run too")
-    prune(args.feed.resolve(), args.dry_run, args.trial, args.as_of and args.as_of.replace(tzinfo=timezone.utc))
+    if args.as_of and not args.dry_run:
+        parser.error("--as-of is for dry runs: give --dry-run too")
+    prune(args.index, args.dry_run, args.as_of and args.as_of.replace(tzinfo=timezone.utc))

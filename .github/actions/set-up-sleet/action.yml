@@ -1,0 +1,29 @@
+name: Set up Sleet
+description: Put Sleet on the path, able to write to the feed, the source "feed" of sleet.json
+inputs:
+  feed-key:
+    required: true
+    description: The feed's key, "<R2 endpoint> <access key id> <secret access key>"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: '10.0.x'
+    - shell: bash
+      env:
+        FEED_KEY: ${{ inputs.feed-key }}
+      run: |
+        read -r endpoint access_key_id secret_access_key <<< "$FEED_KEY"
+        if [ -z "$secret_access_key" ]; then echo "::error::The secret with the feed's key is missing or incomplete." && exit 1; fi
+        for part in "$endpoint" "$access_key_id" "$secret_access_key"; do echo "::add-mask::$part"; done
+        {
+          echo "FEED_ENDPOINT=$endpoint"
+          echo "AWS_ACCESS_KEY_ID=$access_key_id"
+          echo "AWS_SECRET_ACCESS_KEY=$secret_access_key"
+        } >> "$GITHUB_ENV"
+        dotnet tool install sleet --version 8.1.0 --tool-path "$RUNNER_TEMP/feed-tools"
+        echo "$RUNNER_TEMP/feed-tools" >> "$GITHUB_PATH"
+    # A job that is cancelled leaves its lock on the feed. No job that writes to the feed runs this long.
+    - shell: bash
+      run: sleet unlock --source feed --older-than 25

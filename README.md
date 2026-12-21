@@ -9,34 +9,32 @@ their releases since then are here alone.
 <add key="lidbom-releases" value="https://nuget.deskmancer.com/index.json" />
 ```
 
-With package source mapping, give both sources the same ID patterns for participating packages. If nuget.org has
-only a wildcard, an explicit prefix on the shared feed takes precedence and breaks restores after pruning.
+A repository with central package management and more than one feed gets NuGet's warning NU1507 until it maps its
+packages to them. Look for every package on both:
 
 ```xml
 <packageSourceMapping>
   <packageSource key="lidbom-releases">
-    <package pattern="Compze.*" />
-    <package pattern="Mavalonia*" />
+    <package pattern="*" />
   </packageSource>
   <packageSource key="nuget.org">
-    <package pattern="Compze.*" />
-    <package pattern="Mavalonia*" />
     <package pattern="*" />
   </packageSource>
 </packageSourceMapping>
 ```
 
-Use the actual source keys and package IDs in your configuration. Keep any existing mappings.
+A mapping with narrower patterns needs the same ones on both. A prefix on the shared feed alone takes precedence over
+nuget.org's wildcard, and breaks restores after pruning.
 
 For an immediate upgrade, run `dotnet restore --no-http-cache`. NuGet may reuse an earlier HTTP version index
-for about 30 minutes. Pages also caches responses at its edge. The publishing job checks the public index and
-restores from the shared feed with an empty packages folder before reporting that consumers can upgrade.
+for about 30 minutes. The publishing job restores from the shared feed with an empty packages folder before reporting that
+consumers can upgrade.
 
 ## Publishing from a repository
 
-Give the publishing repository its own write-enabled deploy key on this repository. Store its private half as that
-publisher's Actions secret `NUGET_FEED_DEPLOY_KEY`. Upload the release's nupkgs at the root of an Actions artifact.
-The publisher's nuget.org job downloads that same artifact. The shared feed job calls a reusable workflow:
+Give the publishing repository the feed's key as its Actions secret `NUGET_FEED_KEY`. Upload the release's nupkgs at the
+root of an Actions artifact. The publisher's nuget.org job downloads that same artifact. The shared feed job calls a
+reusable workflow:
 
 ```yaml
   shared-feed:
@@ -45,12 +43,12 @@ The publisher's nuget.org job downloads that same artifact. The shared feed job 
     with:
       artifact: release-packages
     secrets:
-      deploy-key: ${{ secrets.NUGET_FEED_DEPLOY_KEY }}
+      feed-key: ${{ secrets.NUGET_FEED_KEY }}
 ```
 
-Pin the call to a feed commit when adopting a particular workflow revision. The publish job succeeds when every
-version appears in the live feed's NuGet version index and its nupkg is downloadable. At that point consumers can
-restore. Its summary records the UTC time it observed that. A publisher does nothing to remove its versions later.
+Pin the call to a feed commit when adopting a particular workflow revision. The publish job succeeds once NuGet has
+restored every version from the live feed, with the bytes the release built. Its summary records the UTC time. A
+publisher does nothing to remove its versions later. Rerunning the job is safe: it skips the versions the feed has.
 
 ## Pruning
 
@@ -65,16 +63,25 @@ keeps:
 It deletes the rest, whether nuget.org has it or not. A consumer pinned to a version that is older than a week, and
 is neither among its package's newest nor a dependency of a kept version, restores it from nuget.org if nuget.org
 has it, and otherwise fails its restore wherever NuGet hasn't cached that version: the fix is to upgrade. Before it
-pushes, the run checks that every kept version's dependencies resolve as they did before, and that Sleet finds the
-feed valid.
+deletes anything, the run checks that every kept version's dependencies will resolve as they did before. Afterwards,
+Sleet checks that the feed is valid.
 
-Started by hand, the workflow defaults to a dry run: it reports what it would delete, per package, and tries the
-deletions on the runner's copy of the feed, publishing nothing. Give `as-of`, such as `2026-12-20`, to plan as a run
-on that day would. `scripts/prune.py --dry-run` reports the same from a local checkout of `gh-pages`.
+Started by hand, the workflow defaults to a dry run: it reports what it would delete, per package. Give `as-of`, such as
+`2026-12-20`, to plan as a run on that day would. From a checkout, `python scripts/prune.py
+https://nuget.deskmancer.com/index.json --dry-run` reports the same.
 
 GitHub disables the scheduled workflows of a public repository after 60 days without activity. Enable it again in
 the Actions tab if that happens.
 
-Sleet generates the NuGet v3 files. Pages serves the root of `gh-pages`, which always has one parentless snapshot.
-A compare-and-swap push retries changes made concurrently by other publishers against the latest snapshot.
-The normal Git history on `main` holds the workflow code.
+## How it is hosted
+
+The feed is the files of the Cloudflare R2 bucket `nuget-feed`, in the account that serves deskmancer.com. The bucket's
+custom domain is `nuget.deskmancer.com`. [Sleet](https://github.com/emgarten/Sleet) writes the NuGet v3 files, straight to
+the bucket, as `sleet.json` says. Cloudflare doesn't cache them, so a version can be restored as soon as it is written.
+
+- **Two publishers at once:** Sleet locks the feed, so the second waits for the first. A cancelled job can leave its lock,
+  the file `.feedlock` in the bucket. The next job removes one older than 25 minutes, longer than any of these jobs runs.
+  `sleet unlock --source feed` removes it at once.
+- **The key,** `NUGET_FEED_KEY`, is one line: the bucket's S3 endpoint, `https://<account id>.r2.cloudflarestorage.com`, an
+  access key id and its secret access key, with a space between them. It is a Cloudflare API token that may read and
+  write this bucket's files and nothing else. This repository has it too, for the pruning.

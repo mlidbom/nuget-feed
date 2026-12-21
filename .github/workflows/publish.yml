@@ -7,7 +7,8 @@ on:
         required: true
         type: string
     secrets:
-      deploy-key:
+      feed-key:
+        description: The feed's key, which the publishing repository has as its secret NUGET_FEED_KEY
         required: true
 
 permissions:
@@ -16,7 +17,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
@@ -27,13 +28,10 @@ jobs:
         with:
           name: ${{ inputs.artifact }}
           path: packages
-      - uses: ./.github/actions/check-out-feed
+      - uses: ./.github/actions/set-up-sleet
         with:
-          repository: ${{ job.workflow_repository }}
-          deploy-key: ${{ secrets.deploy-key }}
+          feed-key: ${{ secrets.feed-key }}
       - name: Add the release's packages to the feed
-        run: python3 scripts/update_pages.py published-feed packages
-      - name: Wait until consumers can restore all versions from Pages
-        run: python3 scripts/wait_for_listing.py "https://$(cat CNAME)/index.json" packages
+        run: sleet push packages --source feed --skip-existing
       - name: Restore and verify every package from the shared feed alone
-        run: python3 scripts/verify_restore.py "https://$(cat CNAME)/index.json" packages
+        run: python3 scripts/verify_restore.py https://nuget.deskmancer.com/index.json packages

@@ -1,0 +1,15 @@
+{
+  "config": {
+    "feedLockTimeoutMinutes": 10
+  },
+  "sources": [
+    {
+      "name": "feed",
+      "type": "s3",
+      "provider": "r2",
+      "bucketName": "nuget-feed",
+      "serviceURL": "$FEED_ENDPOINT$",
+      "baseURI": "https://nuget.deskmancer.com/"
+    }
+  ]
+}
