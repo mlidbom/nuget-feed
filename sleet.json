@@ -7,9 +7,9 @@
       "name": "feed",
       "type": "s3",
       "provider": "r2",
-      "bucketName": "nuget-feed",
+      "bucketName": "nuget-compze-net",
       "serviceURL": "$FEED_ENDPOINT$",
-      "baseURI": "https://nuget.deskmancer.com/"
+      "baseURI": "https://nuget.compze.net/"
     }
   ]
 }

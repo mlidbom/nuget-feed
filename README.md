@@ -6,7 +6,7 @@ developers and CI. Since 2026-12-10 nuget.org has locked the account the partici
 their releases since then are here alone.
 
 ```xml
-<add key="lidbom-releases" value="https://nuget.deskmancer.com/index.json" />
+<add key="lidbom-releases" value="https://nuget.compze.net/index.json" />
 ```
 
 A repository with central package management and more than one feed gets NuGet's warning NU1507 until it maps its
@@ -68,15 +68,16 @@ Sleet checks that the feed is valid.
 
 Started by hand, the workflow defaults to a dry run: it reports what it would delete, per package. Give `as-of`, such as
 `2026-12-20`, to plan as a run on that day would. From a checkout, `python scripts/prune.py
-https://nuget.deskmancer.com/index.json --dry-run` reports the same.
+https://nuget.compze.net/index.json --dry-run` reports the same.
 
 GitHub disables the scheduled workflows of a public repository after 60 days without activity. Enable it again in
 the Actions tab if that happens.
 
 ## How it is hosted
 
-The feed is the files of the Cloudflare R2 bucket `nuget-feed`, in the account that serves deskmancer.com. The bucket's
-custom domain is `nuget.deskmancer.com`. [Sleet](https://github.com/emgarten/Sleet) writes the NuGet v3 files, straight to
+The feed is the files of the Cloudflare R2 bucket `nuget-compze-net`, in the account that serves compze.net. The bucket's
+custom domain is `nuget.compze.net`. The feed's address until December 2026, `nuget.deskmancer.com`, redirects there, and
+stays, for old checkouts. [Sleet](https://github.com/emgarten/Sleet) writes the NuGet v3 files, straight to
 the bucket, as `sleet.json` says. Cloudflare doesn't cache them, so a version can be restored as soon as it is written.
 
 - **Two publishers at once:** Sleet locks the feed, so the second waits for the first. A cancelled job can leave its lock,

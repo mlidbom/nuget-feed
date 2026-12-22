@@ -187,7 +187,7 @@ def prune(index, dry_run, as_of):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("index", help="The feed's service index, https://nuget.deskmancer.com/index.json")
+    parser.add_argument("index", help="The feed's service index, https://nuget.compze.net/index.json")
     parser.add_argument("--dry-run", action="store_true", help="Report without deleting anything")
     parser.add_argument("--as-of", type=datetime.fromisoformat,
                         help="With --dry-run: plan as a run at this UTC time would, such as 2026-12-20")

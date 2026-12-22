@@ -37,4 +37,4 @@ jobs:
           arguments=()
           if [ "$DRY_RUN" = true ]; then arguments+=(--dry-run); fi
           if [ -n "$AS_OF" ]; then arguments+=(--as-of "$AS_OF"); fi
-          python3 scripts/prune.py https://nuget.deskmancer.com/index.json "${arguments[@]}"
+          python3 scripts/prune.py https://nuget.compze.net/index.json "${arguments[@]}"
