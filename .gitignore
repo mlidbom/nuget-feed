@@ -1,1 +1,4 @@
 __pycache__/
+
+# Backups that resolving a merge conflict leaves
+*.orig
